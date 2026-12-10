@@ -1,0 +1,353 @@
+{
+  "extensionName": {
+    "message": "Spool · 유튜브 다운로드"
+  },
+  "extensionDescription": {
+    "message": "YouTube 영상과 오디오를 브라우저 안에서 MP4와 MP3로 저장합니다."
+  },
+  "actionTitle": {
+    "message": "Spool 열기"
+  },
+  "popupTitle": {
+    "message": "Spool · 영상 저장"
+  },
+  "fileFormat": {
+    "message": "파일 형식"
+  },
+  "video": {
+    "message": "동영상"
+  },
+  "audio": {
+    "message": "오디오"
+  },
+  "videoQuality": {
+    "message": "화질"
+  },
+  "audioQuality": {
+    "message": "음질"
+  },
+  "maxQuality": {
+    "message": "최대 $FIRST$p",
+    "placeholders": {
+      "first": {
+        "content": "$1"
+      }
+    }
+  },
+  "bestQuality": {
+    "message": "최고 화질"
+  },
+  "prepare": {
+    "message": "영상 준비 중"
+  },
+  "transfer": {
+    "message": "다운로드 중"
+  },
+  "process": {
+    "message": "파일 변환 중"
+  },
+  "saving": {
+    "message": "파일 저장 중"
+  },
+  "working": {
+    "message": "저장 중"
+  },
+  "background": {
+    "message": "팝업을 닫아도 계속 저장해요."
+  },
+  "cancel": {
+    "message": "취소"
+  },
+  "done": {
+    "message": "완료"
+  },
+  "active": {
+    "message": "진행 중"
+  },
+  "cancelled": {
+    "message": "취소됨"
+  },
+  "error": {
+    "message": "실패"
+  },
+  "history": {
+    "message": "저장 기록"
+  },
+  "noHistory": {
+    "message": "아직 저장한 파일이 없어요."
+  },
+  "recent": {
+    "message": "최근 다운로드"
+  },
+  "retry": {
+    "message": "다시 시도"
+  },
+  "saveVideo": {
+    "message": "영상 저장"
+  },
+  "saveAudio": {
+    "message": "오디오 저장"
+  },
+  "youtubeVideo": {
+    "message": "YouTube 영상"
+  },
+  "back": {
+    "message": "돌아가기"
+  },
+  "openYoutube": {
+    "message": "YouTube 열기"
+  },
+  "youtubeLink": {
+    "message": "YouTube 영상 링크"
+  },
+  "pasteLink": {
+    "message": "YouTube 링크 붙여넣기"
+  },
+  "cancelEdit": {
+    "message": "링크 변경 취소"
+  },
+  "apply": {
+    "message": "적용"
+  },
+  "invalidLink": {
+    "message": "YouTube 영상 또는 Shorts 링크를 입력해 주세요."
+  },
+  "editVideoLink": {
+    "message": "영상 링크 변경"
+  },
+  "editLink": {
+    "message": "링크 변경"
+  },
+  "dismiss": {
+    "message": "알림 닫기"
+  },
+  "pending": {
+    "message": "준비 중"
+  },
+  "download": {
+    "message": "다운로드"
+  },
+  "folder": {
+    "message": "다운로드 폴더"
+  },
+  "seconds": {
+    "message": "$FIRST$초",
+    "placeholders": {
+      "first": {
+        "content": "$1"
+      }
+    }
+  },
+  "minutesSeconds": {
+    "message": "$FIRST$분 $SECOND$초",
+    "placeholders": {
+      "first": {
+        "content": "$1"
+      },
+      "second": {
+        "content": "$2"
+      }
+    }
+  },
+  "extensionUnavailable": {
+    "message": "확장 프로그램에 연결할 수 없어요."
+  },
+  "saveDone": {
+    "message": "저장 완료"
+  },
+  "saveError": {
+    "message": "저장 실패"
+  },
+  "saveCancelled": {
+    "message": "저장 취소"
+  },
+  "preferencesFailed": {
+    "message": "설정을 저장할 수 없어요"
+  },
+  "preferencesThisTime": {
+    "message": "이번 다운로드에는 선택한 설정을 사용해요."
+  },
+  "startFailed": {
+    "message": "저장을 시작할 수 없어요"
+  },
+  "cancelFailed": {
+    "message": "저장을 취소할 수 없어요"
+  },
+  "folderFailed": {
+    "message": "폴더를 열 수 없어요"
+  },
+  "youtubeFailed": {
+    "message": "YouTube를 열 수 없어요"
+  },
+  "incompleteFile": {
+    "message": "파일의 일부가 누락됐어요. 다시 시도해 주세요."
+  },
+  "transferStopped": {
+    "message": "미디어 서버에서 데이터 전송이 멈췄어요."
+  },
+  "transferHttp": {
+    "message": "영상 서버가 파일을 제공하지 않았어요. (HTTP $FIRST$)",
+    "placeholders": {
+      "first": {
+        "content": "$1"
+      }
+    }
+  },
+  "hlsUnreadable": {
+    "message": "HLS 목록을 읽을 수 없어요."
+  },
+  "hlsProtected": {
+    "message": "보호된 HLS 트랙은 저장할 수 없어요."
+  },
+  "playlistProtected": {
+    "message": "보호된 트랙 또는 라이브 목록은 저장할 수 없어요."
+  },
+  "finishedOnly": {
+    "message": "완료된 일반 영상만 저장할 수 있어요."
+  },
+  "splitIncomplete": {
+    "message": "이 영상의 분할 트랙은 온전한 파일로 저장할 수 없어요."
+  },
+  "playlistIncomplete": {
+    "message": "전체 구간이 있는 파일 목록을 찾지 못했어요."
+  },
+  "durationMissing": {
+    "message": "영상 전체 구간을 확인할 수 없어요."
+  },
+  "durationGap": {
+    "message": "일부 구간에 재생 데이터가 없어요."
+  },
+  "audioMissing": {
+    "message": "음성 트랙을 찾지 못했어요."
+  },
+  "audioConversion": {
+    "message": "이 음성 트랙을 MP3로 변환할 수 없어요."
+  },
+  "videoMissing": {
+    "message": "영상 트랙을 찾지 못했어요."
+  },
+  "videoConversion": {
+    "message": "이 화질로 변환할 수 없어요. 자동 화질로 다시 시도해 주세요."
+  },
+  "emptyFile": {
+    "message": "저장할 파일이 비어 있어요."
+  },
+  "segmentMissing": {
+    "message": "YouTube 탭에서 조각 응답을 받지 못했어요."
+  },
+  "alreadyRunning": {
+    "message": "진행 중인 작업이 있어요."
+  },
+  "youtubeTabOnly": {
+    "message": "YouTube 탭에서만 영상 조각을 받을 수 있어요."
+  },
+  "tabChanged": {
+    "message": "다운로드를 시작한 YouTube 영상이 탭에서 바뀌었어요."
+  },
+  "segmentAddress": {
+    "message": "지원하지 않는 YouTube 조각 주소예요."
+  },
+  "segmentTooLarge": {
+    "message": "한 번에 받은 조각 데이터가 Chrome 메시지 크기를 넘었어요."
+  },
+  "mediaAddress": {
+    "message": "지원하지 않는 미디어 주소예요."
+  },
+  "metadataMissing": {
+    "message": "YouTube에서 영상 정보를 제공하지 않았어요."
+  },
+  "metadataUnreadable": {
+    "message": "영상 정보를 끝까지 읽지 못했어요."
+  },
+  "checkUrl": {
+    "message": "영상 주소를 확인해 주세요."
+  },
+  "metadataHttp": {
+    "message": "YouTube에서 영상 정보를 제공하지 않았어요. (HTTP $FIRST$)",
+    "placeholders": {
+      "first": {
+        "content": "$1"
+      }
+    }
+  },
+  "unplayable": {
+    "message": "재생할 수 없는 영상이에요."
+  },
+  "knownLength": {
+    "message": "재생 길이가 확정된 영상만 저장할 수 있어요."
+  },
+  "segmentConfig": {
+    "message": "YouTube 응답에 조각 전송 설정이 없거나 형식이 달라요."
+  },
+  "clientMissing": {
+    "message": "YouTube 응답에서 조각 전송 클라이언트 종류를 확인할 수 없어요."
+  },
+  "clientVersion": {
+    "message": "YouTube 응답에서 조각 전송 클라이언트 버전을 확인할 수 없어요."
+  },
+  "restricted": {
+    "message": "라이브 또는 보호된 영상은 저장할 수 없어요."
+  },
+  "noSources": {
+    "message": "YouTube가 전체 영상·음성 파일이나 조각 전송 정보를 제공하지 않았어요."
+  },
+  "tracksMissing": {
+    "message": "저장할 영상 또는 음성 트랙을 찾지 못했어요."
+  },
+  "sabrAddress": {
+    "message": "지원하지 않는 조각 주소예요."
+  },
+  "sabrHttp": {
+    "message": "YouTube가 이 세션의 미디어 조각 요청을 거절했어요. (HTTP $FIRST$)",
+    "placeholders": {
+      "first": {
+        "content": "$1"
+      }
+    }
+  },
+  "sabrRejected": {
+    "message": "YouTube가 이 다운로드 세션의 조각 전송 인증을 거절했어요."
+  },
+  "sabrStalled": {
+    "message": "YouTube가 전송 인증을 완료하지 않아 조각 수신이 멈췄어요."
+  },
+  "sabrIncomplete": {
+    "message": "YouTube의 영상·음성 조각을 끝까지 받지 못했어요."
+  },
+  "legacyInterrupted": {
+    "message": "이전 버전에서 중단된 작업이에요. 다시 시도해 주세요."
+  },
+  "fileInterrupted": {
+    "message": "파일 저장이 중단됐어요. 다운로드 기록에서 다시 시도해 주세요."
+  },
+  "jobInterrupted": {
+    "message": "다운로드 작업이 중단됐어요. 다시 시도해 주세요."
+  },
+  "prepareTabFailed": {
+    "message": "YouTube 영상 탭을 준비하지 못했어요."
+  },
+  "waitForJob": {
+    "message": "진행 중인 저장이 끝난 뒤 다시 시도해 주세요."
+  },
+  "checkOptions": {
+    "message": "영상 링크와 저장 옵션을 확인해 주세요."
+  },
+  "engineFailed": {
+    "message": "다운로드 엔진을 시작하지 못했어요."
+  },
+  "userCancelled": {
+    "message": "사용자가 저장을 취소했어요."
+  },
+  "downloadFailed": {
+    "message": "파일을 저장하지 못했어요."
+  },
+  "segmentInvalid": {
+    "message": "영상 조각 요청을 확인할 수 없어요."
+  },
+  "playerAddress": {
+    "message": "현재 플레이어가 사용한 조각 주소를 확인할 수 없어요."
+  },
+  "segmentFetchFailed": {
+    "message": "현재 YouTube 탭에서 영상 조각을 받지 못했어요."
+  }
+}

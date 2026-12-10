@@ -1,0 +1,353 @@
+{
+  "extensionName": {
+    "message": "Spool · YouTube downloader"
+  },
+  "extensionDescription": {
+    "message": "Save YouTube videos and audio in Chrome as MP4 or MP3."
+  },
+  "actionTitle": {
+    "message": "Open Spool"
+  },
+  "popupTitle": {
+    "message": "Spool · Download"
+  },
+  "fileFormat": {
+    "message": "File format"
+  },
+  "video": {
+    "message": "Video"
+  },
+  "audio": {
+    "message": "Audio"
+  },
+  "videoQuality": {
+    "message": "Resolution"
+  },
+  "audioQuality": {
+    "message": "Bitrate"
+  },
+  "maxQuality": {
+    "message": "Up to $FIRST$p",
+    "placeholders": {
+      "first": {
+        "content": "$1"
+      }
+    }
+  },
+  "bestQuality": {
+    "message": "Best available"
+  },
+  "prepare": {
+    "message": "Preparing video"
+  },
+  "transfer": {
+    "message": "Downloading"
+  },
+  "process": {
+    "message": "Converting file"
+  },
+  "saving": {
+    "message": "Saving file"
+  },
+  "working": {
+    "message": "Saving"
+  },
+  "background": {
+    "message": "Downloads continue after you close the popup."
+  },
+  "cancel": {
+    "message": "Cancel"
+  },
+  "done": {
+    "message": "Complete"
+  },
+  "active": {
+    "message": "In progress"
+  },
+  "cancelled": {
+    "message": "Cancelled"
+  },
+  "error": {
+    "message": "Failed"
+  },
+  "history": {
+    "message": "History"
+  },
+  "noHistory": {
+    "message": "No downloads yet."
+  },
+  "recent": {
+    "message": "Recent downloads"
+  },
+  "retry": {
+    "message": "Retry"
+  },
+  "saveVideo": {
+    "message": "Save video"
+  },
+  "saveAudio": {
+    "message": "Save audio"
+  },
+  "youtubeVideo": {
+    "message": "YouTube video"
+  },
+  "back": {
+    "message": "Back"
+  },
+  "openYoutube": {
+    "message": "Open YouTube"
+  },
+  "youtubeLink": {
+    "message": "YouTube video link"
+  },
+  "pasteLink": {
+    "message": "Paste a YouTube link"
+  },
+  "cancelEdit": {
+    "message": "Cancel link edit"
+  },
+  "apply": {
+    "message": "Apply"
+  },
+  "invalidLink": {
+    "message": "Enter a link to a YouTube video or Short."
+  },
+  "editVideoLink": {
+    "message": "Change video link"
+  },
+  "editLink": {
+    "message": "Change link"
+  },
+  "dismiss": {
+    "message": "Dismiss notification"
+  },
+  "pending": {
+    "message": "Getting ready"
+  },
+  "download": {
+    "message": "Download"
+  },
+  "folder": {
+    "message": "Downloads folder"
+  },
+  "seconds": {
+    "message": "$FIRST$ s",
+    "placeholders": {
+      "first": {
+        "content": "$1"
+      }
+    }
+  },
+  "minutesSeconds": {
+    "message": "$FIRST$ min $SECOND$ s",
+    "placeholders": {
+      "first": {
+        "content": "$1"
+      },
+      "second": {
+        "content": "$2"
+      }
+    }
+  },
+  "extensionUnavailable": {
+    "message": "Couldn’t connect to the extension."
+  },
+  "saveDone": {
+    "message": "Download complete"
+  },
+  "saveError": {
+    "message": "Download failed"
+  },
+  "saveCancelled": {
+    "message": "Download cancelled"
+  },
+  "preferencesFailed": {
+    "message": "Couldn’t save your preferences"
+  },
+  "preferencesThisTime": {
+    "message": "Your choices will apply to this download."
+  },
+  "startFailed": {
+    "message": "Couldn’t start the download"
+  },
+  "cancelFailed": {
+    "message": "Couldn’t cancel the download"
+  },
+  "folderFailed": {
+    "message": "Couldn’t open the folder"
+  },
+  "youtubeFailed": {
+    "message": "Couldn’t open YouTube"
+  },
+  "incompleteFile": {
+    "message": "The file is incomplete. Try again."
+  },
+  "transferStopped": {
+    "message": "The media server stopped sending data."
+  },
+  "transferHttp": {
+    "message": "The media server didn’t provide the file (HTTP $FIRST$).",
+    "placeholders": {
+      "first": {
+        "content": "$1"
+      }
+    }
+  },
+  "hlsUnreadable": {
+    "message": "Couldn’t read the HLS playlist."
+  },
+  "hlsProtected": {
+    "message": "Protected HLS tracks can’t be saved."
+  },
+  "playlistProtected": {
+    "message": "Protected tracks and live playlists can’t be saved."
+  },
+  "finishedOnly": {
+    "message": "Only completed videos can be saved."
+  },
+  "splitIncomplete": {
+    "message": "Couldn’t assemble a complete file from these tracks."
+  },
+  "playlistIncomplete": {
+    "message": "Couldn’t find a playlist covering the full video."
+  },
+  "durationMissing": {
+    "message": "Couldn’t verify the full length of the video."
+  },
+  "durationGap": {
+    "message": "Playback data is missing from part of the video."
+  },
+  "audioMissing": {
+    "message": "Couldn’t find an audio track."
+  },
+  "audioConversion": {
+    "message": "Couldn’t convert this track to MP3."
+  },
+  "videoMissing": {
+    "message": "Couldn’t find a video track."
+  },
+  "videoConversion": {
+    "message": "Couldn’t convert at this resolution. Try Best available."
+  },
+  "emptyFile": {
+    "message": "The output file is empty."
+  },
+  "segmentMissing": {
+    "message": "Couldn’t receive a media segment from the YouTube tab."
+  },
+  "alreadyRunning": {
+    "message": "A download is already in progress."
+  },
+  "youtubeTabOnly": {
+    "message": "Media segments are only available from a YouTube tab."
+  },
+  "tabChanged": {
+    "message": "The video in the YouTube tab changed during the download."
+  },
+  "segmentAddress": {
+    "message": "This YouTube segment URL isn’t supported."
+  },
+  "segmentTooLarge": {
+    "message": "The media segment exceeds Chrome’s message limit."
+  },
+  "mediaAddress": {
+    "message": "This media URL isn’t supported."
+  },
+  "metadataMissing": {
+    "message": "YouTube didn’t provide video information."
+  },
+  "metadataUnreadable": {
+    "message": "Couldn’t read all of the video information."
+  },
+  "checkUrl": {
+    "message": "Check the video link."
+  },
+  "metadataHttp": {
+    "message": "YouTube didn’t provide video information (HTTP $FIRST$).",
+    "placeholders": {
+      "first": {
+        "content": "$1"
+      }
+    }
+  },
+  "unplayable": {
+    "message": "This video can’t be played."
+  },
+  "knownLength": {
+    "message": "Only videos with a known duration can be saved."
+  },
+  "segmentConfig": {
+    "message": "YouTube returned missing or invalid segment settings."
+  },
+  "clientMissing": {
+    "message": "Couldn’t identify the client for YouTube segment requests."
+  },
+  "clientVersion": {
+    "message": "Couldn’t identify the client version for YouTube segment requests."
+  },
+  "restricted": {
+    "message": "Live or protected videos can’t be saved."
+  },
+  "noSources": {
+    "message": "YouTube didn’t provide a downloadable video or audio source."
+  },
+  "tracksMissing": {
+    "message": "Couldn’t find a video or audio track to save."
+  },
+  "sabrAddress": {
+    "message": "This segment URL isn’t supported."
+  },
+  "sabrHttp": {
+    "message": "YouTube refused the media request for this session (HTTP $FIRST$).",
+    "placeholders": {
+      "first": {
+        "content": "$1"
+      }
+    }
+  },
+  "sabrRejected": {
+    "message": "YouTube refused to authorize transfers for this session."
+  },
+  "sabrStalled": {
+    "message": "YouTube didn’t authorize the transfer and the download stopped."
+  },
+  "sabrIncomplete": {
+    "message": "Couldn’t finish receiving YouTube’s media segments."
+  },
+  "legacyInterrupted": {
+    "message": "A previous version interrupted this download. Try again."
+  },
+  "fileInterrupted": {
+    "message": "Saving was interrupted. Retry from the download history."
+  },
+  "jobInterrupted": {
+    "message": "The download was interrupted. Try again."
+  },
+  "prepareTabFailed": {
+    "message": "Couldn’t prepare the YouTube tab."
+  },
+  "waitForJob": {
+    "message": "Wait for the current download to finish, then try again."
+  },
+  "checkOptions": {
+    "message": "Check the video link and download options."
+  },
+  "engineFailed": {
+    "message": "Couldn’t start the download engine."
+  },
+  "userCancelled": {
+    "message": "You cancelled the download."
+  },
+  "downloadFailed": {
+    "message": "Couldn’t save the file."
+  },
+  "segmentInvalid": {
+    "message": "Couldn’t verify the media request."
+  },
+  "playerAddress": {
+    "message": "Couldn’t verify the segment URL used by the current player."
+  },
+  "segmentFetchFailed": {
+    "message": "Couldn’t download the segment from the active YouTube tab."
+  }
+}

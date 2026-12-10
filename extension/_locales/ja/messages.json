@@ -1,0 +1,353 @@
+{
+  "extensionName": {
+    "message": "Spool・YouTube ダウンローダー"
+  },
+  "extensionDescription": {
+    "message": "YouTube の動画や音声を Chrome で MP4 または MP3 として保存します。"
+  },
+  "actionTitle": {
+    "message": "Spool を開く"
+  },
+  "popupTitle": {
+    "message": "Spool・ダウンロード"
+  },
+  "fileFormat": {
+    "message": "ファイル形式"
+  },
+  "video": {
+    "message": "動画"
+  },
+  "audio": {
+    "message": "音声"
+  },
+  "videoQuality": {
+    "message": "画質"
+  },
+  "audioQuality": {
+    "message": "音質"
+  },
+  "maxQuality": {
+    "message": "最大 $FIRST$p",
+    "placeholders": {
+      "first": {
+        "content": "$1"
+      }
+    }
+  },
+  "bestQuality": {
+    "message": "最高画質"
+  },
+  "prepare": {
+    "message": "動画を準備中"
+  },
+  "transfer": {
+    "message": "ダウンロード中"
+  },
+  "process": {
+    "message": "ファイルを変換中"
+  },
+  "saving": {
+    "message": "ファイルを保存中"
+  },
+  "working": {
+    "message": "保存中"
+  },
+  "background": {
+    "message": "ポップアップを閉じてもダウンロードは続きます。"
+  },
+  "cancel": {
+    "message": "キャンセル"
+  },
+  "done": {
+    "message": "完了"
+  },
+  "active": {
+    "message": "進行中"
+  },
+  "cancelled": {
+    "message": "キャンセル済み"
+  },
+  "error": {
+    "message": "失敗"
+  },
+  "history": {
+    "message": "保存履歴"
+  },
+  "noHistory": {
+    "message": "まだ保存したファイルはありません。"
+  },
+  "recent": {
+    "message": "最近のダウンロード"
+  },
+  "retry": {
+    "message": "再試行"
+  },
+  "saveVideo": {
+    "message": "動画を保存"
+  },
+  "saveAudio": {
+    "message": "音声を保存"
+  },
+  "youtubeVideo": {
+    "message": "YouTube 動画"
+  },
+  "back": {
+    "message": "戻る"
+  },
+  "openYoutube": {
+    "message": "YouTube を開く"
+  },
+  "youtubeLink": {
+    "message": "YouTube 動画のリンク"
+  },
+  "pasteLink": {
+    "message": "YouTube リンクを貼り付け"
+  },
+  "cancelEdit": {
+    "message": "リンク変更をキャンセル"
+  },
+  "apply": {
+    "message": "適用"
+  },
+  "invalidLink": {
+    "message": "YouTube 動画またはショートのリンクを入力してください。"
+  },
+  "editVideoLink": {
+    "message": "動画リンクを変更"
+  },
+  "editLink": {
+    "message": "リンクを変更"
+  },
+  "dismiss": {
+    "message": "通知を閉じる"
+  },
+  "pending": {
+    "message": "準備中"
+  },
+  "download": {
+    "message": "ダウンロード"
+  },
+  "folder": {
+    "message": "ダウンロードフォルダ"
+  },
+  "seconds": {
+    "message": "$FIRST$秒",
+    "placeholders": {
+      "first": {
+        "content": "$1"
+      }
+    }
+  },
+  "minutesSeconds": {
+    "message": "$FIRST$分$SECOND$秒",
+    "placeholders": {
+      "first": {
+        "content": "$1"
+      },
+      "second": {
+        "content": "$2"
+      }
+    }
+  },
+  "extensionUnavailable": {
+    "message": "拡張機能に接続できませんでした。"
+  },
+  "saveDone": {
+    "message": "保存しました"
+  },
+  "saveError": {
+    "message": "保存に失敗しました"
+  },
+  "saveCancelled": {
+    "message": "保存をキャンセルしました"
+  },
+  "preferencesFailed": {
+    "message": "設定を保存できませんでした"
+  },
+  "preferencesThisTime": {
+    "message": "今回のダウンロードには選んだ設定を使います。"
+  },
+  "startFailed": {
+    "message": "ダウンロードを開始できませんでした"
+  },
+  "cancelFailed": {
+    "message": "ダウンロードをキャンセルできませんでした"
+  },
+  "folderFailed": {
+    "message": "フォルダを開けませんでした"
+  },
+  "youtubeFailed": {
+    "message": "YouTube を開けませんでした"
+  },
+  "incompleteFile": {
+    "message": "ファイルの一部が欠けています。もう一度お試しください。"
+  },
+  "transferStopped": {
+    "message": "メディアサーバーからのデータ転送が止まりました。"
+  },
+  "transferHttp": {
+    "message": "メディアサーバーからファイルを取得できませんでした（HTTP $FIRST$）。",
+    "placeholders": {
+      "first": {
+        "content": "$1"
+      }
+    }
+  },
+  "hlsUnreadable": {
+    "message": "HLS プレイリストを読み込めませんでした。"
+  },
+  "hlsProtected": {
+    "message": "保護された HLS トラックは保存できません。"
+  },
+  "playlistProtected": {
+    "message": "保護されたトラックやライブのプレイリストは保存できません。"
+  },
+  "finishedOnly": {
+    "message": "配信が終了した動画のみ保存できます。"
+  },
+  "splitIncomplete": {
+    "message": "分割トラックから完全なファイルを作成できませんでした。"
+  },
+  "playlistIncomplete": {
+    "message": "動画全体を含むプレイリストが見つかりませんでした。"
+  },
+  "durationMissing": {
+    "message": "動画全体の長さを確認できませんでした。"
+  },
+  "durationGap": {
+    "message": "動画の一部に再生データがありません。"
+  },
+  "audioMissing": {
+    "message": "音声トラックが見つかりませんでした。"
+  },
+  "audioConversion": {
+    "message": "この音声を MP3 に変換できませんでした。"
+  },
+  "videoMissing": {
+    "message": "動画トラックが見つかりませんでした。"
+  },
+  "videoConversion": {
+    "message": "この画質では変換できませんでした。「最高画質」でお試しください。"
+  },
+  "emptyFile": {
+    "message": "保存先のファイルが空です。"
+  },
+  "segmentMissing": {
+    "message": "YouTube タブからメディアの断片を受け取れませんでした。"
+  },
+  "alreadyRunning": {
+    "message": "ダウンロードが進行中です。"
+  },
+  "youtubeTabOnly": {
+    "message": "YouTube タブからのみメディアの断片を取得できます。"
+  },
+  "tabChanged": {
+    "message": "ダウンロード中に YouTube タブの動画が変わりました。"
+  },
+  "segmentAddress": {
+    "message": "この YouTube の断片 URL には対応していません。"
+  },
+  "segmentTooLarge": {
+    "message": "メディアの断片が Chrome のメッセージ上限を超えています。"
+  },
+  "mediaAddress": {
+    "message": "このメディア URL には対応していません。"
+  },
+  "metadataMissing": {
+    "message": "YouTube から動画情報を取得できませんでした。"
+  },
+  "metadataUnreadable": {
+    "message": "動画情報を最後まで読み込めませんでした。"
+  },
+  "checkUrl": {
+    "message": "動画のリンクを確認してください。"
+  },
+  "metadataHttp": {
+    "message": "YouTube から動画情報を取得できませんでした（HTTP $FIRST$）。",
+    "placeholders": {
+      "first": {
+        "content": "$1"
+      }
+    }
+  },
+  "unplayable": {
+    "message": "この動画は再生できません。"
+  },
+  "knownLength": {
+    "message": "長さが確定している動画のみ保存できます。"
+  },
+  "segmentConfig": {
+    "message": "YouTube の断片取得設定がないか、形式が異なります。"
+  },
+  "clientMissing": {
+    "message": "YouTube の断片取得クライアントを特定できませんでした。"
+  },
+  "clientVersion": {
+    "message": "YouTube の断片取得クライアントのバージョンを特定できませんでした。"
+  },
+  "restricted": {
+    "message": "ライブ配信中の動画や保護された動画は保存できません。"
+  },
+  "noSources": {
+    "message": "YouTube から保存可能な動画や音声を取得できませんでした。"
+  },
+  "tracksMissing": {
+    "message": "保存できる動画または音声トラックが見つかりませんでした。"
+  },
+  "sabrAddress": {
+    "message": "この断片 URL には対応していません。"
+  },
+  "sabrHttp": {
+    "message": "YouTube がこのセッションのメディア要求を拒否しました（HTTP $FIRST$）。",
+    "placeholders": {
+      "first": {
+        "content": "$1"
+      }
+    }
+  },
+  "sabrRejected": {
+    "message": "YouTube がこのセッションの転送認証を拒否しました。"
+  },
+  "sabrStalled": {
+    "message": "YouTube の転送認証が完了せず、ダウンロードが止まりました。"
+  },
+  "sabrIncomplete": {
+    "message": "YouTube のメディアの断片を最後まで受け取れませんでした。"
+  },
+  "legacyInterrupted": {
+    "message": "旧バージョンで中断されたダウンロードです。もう一度お試しください。"
+  },
+  "fileInterrupted": {
+    "message": "保存が中断されました。履歴から再試行してください。"
+  },
+  "jobInterrupted": {
+    "message": "ダウンロードが中断されました。もう一度お試しください。"
+  },
+  "prepareTabFailed": {
+    "message": "YouTube タブを準備できませんでした。"
+  },
+  "waitForJob": {
+    "message": "進行中のダウンロードが終わってからお試しください。"
+  },
+  "checkOptions": {
+    "message": "動画のリンクと保存設定を確認してください。"
+  },
+  "engineFailed": {
+    "message": "ダウンロードエンジンを起動できませんでした。"
+  },
+  "userCancelled": {
+    "message": "ダウンロードをキャンセルしました。"
+  },
+  "downloadFailed": {
+    "message": "ファイルを保存できませんでした。"
+  },
+  "segmentInvalid": {
+    "message": "メディア要求を確認できませんでした。"
+  },
+  "playerAddress": {
+    "message": "再生中のプレーヤーが使用した断片 URL を確認できませんでした。"
+  },
+  "segmentFetchFailed": {
+    "message": "現在の YouTube タブからメディアの断片を取得できませんでした。"
+  }
+}

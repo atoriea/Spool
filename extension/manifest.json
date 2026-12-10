@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "__MSG_extensionName__",
+  "description": "__MSG_extensionDescription__",
+  "version": "3.6.1",
+  "minimum_chrome_version": "148",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA5yDuzRfBHwi90e6ffEt/KZ28OcrlRQgAQsSsikktBQiKRawRI9HVXHeGhAod1F7aCm5bSheQs/NyLt+tQ6hS2gDni798FH5iC/hFGjeQ6aVzLLQqInw00uv/FBfNThEmwxAYc5SR2JGljABaI5AHfpLdDSyAgFCR3ODBhYeQ74zqct1AdtN2/JTrdzyRoPR9+2oSAFqrdXGyXxzOPbiQ52QVe+r9XDDLYrsQjUm0ChGbgcBl36r9Yvx14kKK74UMot/mOv8VJ4lRW/MHrhjZA1XAC1XGmGjcCHVctqM18nu3I27GwGh2ihMldREq0NtgbyibhItKIAcc95MNChIuMwIDAQAB",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "downloads",
+    "offscreen",
+    "alarms",
+    "scripting",
+    "webRequest"
+  ],
+  "host_permissions": [
+    "https://www.youtube.com/*",
+    "https://*.googlevideo.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "__MSG_actionTitle__",
+    "default_popup": "popup.html"
+  },
+  "icons": {
+    "16": "assets/icon-16.png",
+    "32": "assets/icon-32.png",
+    "48": "assets/icon-48.png",
+    "128": "assets/icon-128.png"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; object-src 'self'; connect-src 'self' https://www.youtube.com https://*.googlevideo.com"
+  },
+  "default_locale": "en"
+}

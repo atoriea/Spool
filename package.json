@@ -1,0 +1,20 @@
+{
+  "name": "spool-popup",
+  "version": "3.6.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build-popup.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "@animate-ui/react": "2.4.6",
+    "gsap": "3.15.1",
+    "motion": "14.14.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}
