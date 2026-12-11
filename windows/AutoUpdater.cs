@@ -19,21 +19,13 @@ internal static class AutoUpdater
     private const string Latest = "https://api.github.com/repos/atoriea/Spool/releases/latest";
     private static readonly string HostManifest = Path.Combine(PackageFiles.CompanionFolder, "updater.json");
 
-    internal static void Register(bool enabled)
+    internal static void Register()
     {
-        if (!enabled)
-        {
-            bool registered;
-            using (var key = Registry.CurrentUser.OpenSubKey(RegistryPath))
-                registered = key != null && String.Equals(key.GetValue("") as string, HostManifest, StringComparison.OrdinalIgnoreCase);
-            if (registered) Registry.CurrentUser.DeleteSubKey(RegistryPath, false);
-            return;
-        }
         if (File.Exists(HostManifest) && (File.GetAttributes(HostManifest) & FileAttributes.ReparsePoint) != 0)
             throw new IOException("The Spool updater configuration cannot be a link.");
         File.WriteAllText(HostManifest, PackageFiles.Json.Serialize(new {
             name = HostName,
-            description = "Applies verified Spool releases from GitHub",
+            description = "Applies verified Spool updates",
             path = PackageFiles.Companion,
             type = "stdio",
             allowed_origins = new[] { Origin }
@@ -84,8 +76,8 @@ internal static class AutoUpdater
         using (PackageFiles.OpenLock())
         {
             PackageFiles.Recover();
-            var token = PackageFiles.ReadToken();
-            if (String.IsNullOrEmpty(token) || PackageFiles.Text(request, "token") != token) return "ignored";
+            var managed = PackageFiles.ReadManagedInstallation();
+            if (managed == null || PackageFiles.Text(request, "token") != managed.Token) return "ignored";
             var installed = PackageFiles.Manifest(PackageFiles.Extension);
             var version = PackageFiles.ParseVersion(PackageFiles.Text(installed, "version"));
             if (version > running) return "updated";
@@ -114,7 +106,7 @@ internal static class AutoUpdater
                 var bytes = Fetch(client, new Uri(url), 1);
                 if (bytes.LongLength != size || !VerifyDigest(bytes, digest)) return "error";
                 using (var archive = new MemoryStream(bytes))
-                    return Apply(archive, published, installed, token);
+                    return Apply(archive, published, installed, managed);
             }
         }
     }
@@ -146,7 +138,7 @@ internal static class AutoUpdater
         }
     }
 
-    internal static string Apply(Stream archive, Version version, Dictionary<string, object> installed, string token)
+    internal static string Apply(Stream archive, Version version, Dictionary<string, object> installed, ManagedInstallation managed)
     {
         var staging = PackageFiles.Stage(archive);
         try
@@ -154,7 +146,7 @@ internal static class AutoUpdater
             var next = PackageFiles.Manifest(staging);
             if (PackageFiles.ParseVersion(PackageFiles.Text(next, "version")) != version) return "error";
             if (!PackageFiles.SameGrants(installed, next)) return "manual";
-            PackageFiles.WriteToken(staging, token);
+            PackageFiles.WriteManagedInstallation(staging, managed);
             PackageFiles.Replace(staging);
             return "updated";
         }

@@ -35,6 +35,7 @@ function run(operation) {
   serial = result.catch(() => {});
   return result;
 }
+const managedUpdates = watchManagedUpdates(run, () => Boolean(active()));
 function publicJobs() {
   return jobs.map(({ tabId, ...job }) => job);
 }
@@ -261,6 +262,10 @@ async function saveFile(job, url) {
 }
 async function handle(m, sender) {
   if (sender.url === popup) {
+    if (m.cmd === "updateSettings") return managedUpdates.getSettings();
+    if (m.cmd === "setAutomaticUpdates" && typeof m.enabled === "boolean") {
+      return managedUpdates.setEnabled(m.enabled);
+    }
     if (m.cmd === "start") return start(m);
     if (m.cmd === "folder") {
       const last = jobs.find(
@@ -369,4 +374,3 @@ chrome.runtime.onMessage.addListener((m, sender, reply) => {
 });
 
 chrome.sidePanel?.setPanelBehavior({ openPanelOnActionClick: true }).catch(console.error);
-watchManagedUpdates(run, () => Boolean(active()));

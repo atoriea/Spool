@@ -8,9 +8,9 @@ Save YouTube videos and audio as MP4 or MP3 in Chrome. Spool downloads and conve
 
 ## Install on Windows
 
-1. Download and run **Spool-Setup.exe**. Select the checkbox if you want automatic updates, then click **Set up Spool**. The installer prepares the files in `Documents\Spool\Extension`. [Latest release](https://github.com/atoriea/Spool/releases/latest)
-2. On the extensions page opened by the installer in **Chrome 148 or later**, turn on **Developer mode** and click **Load unpacked**.
-3. Paste the copied path into Chrome’s folder picker and select the folder. Open **Spool** from Chrome’s **Extensions** menu.
+1. Run **Spool-Setup.exe** and click **Next** to prepare the files in `Documents\Spool\Extension`. [Latest release](https://github.com/atoriea/Spool/releases/latest)
+2. Click **Open Chrome extensions**. In **Chrome 148 or later**, turn on **Developer mode**, then return to Setup and click **Next**.
+3. Click **Load unpacked** in Chrome and select the folder shown in Setup. If Spool is already loaded from that folder, click **Reload** on its card. Open **Spool** from Chrome’s **Extensions** menu.
 
 Chrome requires this registration once. The installer also has buttons to copy the folder path and reopen the extensions page.
 
@@ -20,9 +20,9 @@ Download **Spool.zip** from the latest release and extract it. In Chrome, open `
 
 ## Update
 
-If you enable automatic updates in Windows Setup, Spool checks about every six hours while Chrome is running. It verifies the GitHub ZIP checksum and applies the update after the current Spool download finishes. Releases that change permissions require a manual update.
+With the Windows installer, use **Spool → Settings → Automatic updates**. It starts off on fresh installs. While enabled, Chrome runs the Spool updater on demand, about every six hours. Updates wait for Spool downloads to finish. Releases that change permissions require a manual update.
 
-To disable automatic updates, reopen `%LOCALAPPDATA%\Spool\Spool Setup.exe`, clear the checkbox, and click **Set up Spool**. For ZIP installs, follow the link in Spool to download the new ZIP, extract it into the same extension folder, and reload Spool in `chrome://extensions`.
+For ZIP installs, download the new ZIP from the link in Spool, extract it into the same extension folder, and reload Spool in `chrome://extensions/`.
 
 ## Save video or audio
 

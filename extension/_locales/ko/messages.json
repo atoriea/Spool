@@ -14,8 +14,20 @@
   "fileFormat": {
     "message": "파일 형식"
   },
-  "downloadSettings": {
-    "message": "다운로드 설정"
+  "settings": {
+    "message": "설정"
+  },
+  "automaticUpdates": {
+    "message": "자동 업데이트"
+  },
+  "automaticUpdatesDescription": {
+    "message": "Chrome이 열려 있는 동안 Spool을 최신 상태로 유지해요."
+  },
+  "automaticUpdatesRequiresSetup": {
+    "message": "Windows 설치판에서 사용할 수 있어요."
+  },
+  "automaticUpdatesFailed": {
+    "message": "설정을 처리하지 못했어요. 다시 시도해 주세요."
   },
   "closeSettings": {
     "message": "설정 닫기"

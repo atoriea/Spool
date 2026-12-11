@@ -14,8 +14,20 @@
   "fileFormat": {
     "message": "ファイル形式"
   },
-  "downloadSettings": {
-    "message": "ダウンロード設定"
+  "settings": {
+    "message": "設定"
+  },
+  "automaticUpdates": {
+    "message": "自動アップデート"
+  },
+  "automaticUpdatesDescription": {
+    "message": "Chrome の起動中に Spool を最新の状態に保ちます。"
+  },
+  "automaticUpdatesRequiresSetup": {
+    "message": "Windows のセットアップ版で利用できます。"
+  },
+  "automaticUpdatesFailed": {
+    "message": "設定を処理できませんでした。もう一度お試しください。"
   },
   "closeSettings": {
     "message": "設定を閉じる"

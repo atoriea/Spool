@@ -13,7 +13,7 @@ export function elapsed(ms) {
   return minutes ? t("minutesSeconds", minutes, seconds) : t("seconds", seconds);
 }
 
-async function command(cmd, fields = {}) {
+export async function command(cmd, fields = {}) {
   const reply = await chrome.runtime.sendMessage({ to: "host", cmd, ...fields })
     .catch(() => { throw new Error(t("hostConnectionFailed")); });
   if (!reply || reply.error) throw new Error(reply?.error || t("extensionUnavailable"));

@@ -14,8 +14,20 @@
   "fileFormat": {
     "message": "File format"
   },
-  "downloadSettings": {
-    "message": "Download settings"
+  "settings": {
+    "message": "Settings"
+  },
+  "automaticUpdates": {
+    "message": "Automatic updates"
+  },
+  "automaticUpdatesDescription": {
+    "message": "Keep Spool up to date while Chrome is open."
+  },
+  "automaticUpdatesRequiresSetup": {
+    "message": "Available with Spool Setup for Windows."
+  },
+  "automaticUpdatesFailed": {
+    "message": "Could not change or read this setting. Try again."
   },
   "closeSettings": {
     "message": "Close settings"

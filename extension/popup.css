@@ -135,6 +135,31 @@ h1 { font-size: 28px; font-weight: 650; line-height: 1.3; letter-spacing: -.028e
 .location-choice:hover:enabled, .location-choice[data-checked] { background: var(--soft); }
 .location-check { display: inline-flex; color: var(--accent); }
 .location-check svg, .update-link svg { width: 16px; height: 16px; }
+.automatic-updates {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.settings-detail { margin-top: 4px; color: var(--muted); font-size: 13px; line-height: 1.45; }
+.update-switch {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  width: 46px;
+  height: 28px;
+  padding: 3px;
+  border: 1px solid var(--muted);
+  border-radius: 999px;
+  background: var(--soft);
+}
+.update-switch span { width: 20px; height: 20px; border-radius: 50%; background: var(--muted); }
+.update-switch[aria-checked="true"] { justify-content: flex-end; background: var(--ink); border-color: var(--ink); }
+.update-switch[aria-checked="true"] span { background: var(--surface); }
+.update-switch[aria-disabled="true"] { cursor: default; opacity: .55; }
 .update-link {
   margin-bottom: 20px;
   padding: 8px 12px;

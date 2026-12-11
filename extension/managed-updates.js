@@ -2,24 +2,35 @@ const host = "io.github.atoriea.spool";
 const regularCheck = "spool-update";
 const deferredCheck = "spool-update-when-idle";
 
-async function updateToken() {
-  const { os } = await chrome.runtime.getPlatformInfo();
-  if (os !== "win") return null;
+async function installation() {
   try {
+    const { os } = await chrome.runtime.getPlatformInfo();
+    if (os !== "win") return null;
     const response = await fetch(chrome.runtime.getURL("spool-managed.json"), { cache: "no-store" });
     if (!response.ok) return null;
-    const { token } = await response.json();
-    return typeof token === "string" && /^[A-Za-z0-9+/]{32}$/.test(token) ? token : null;
+    const { token, automaticUpdates = true } = await response.json();
+    if (typeof token !== "string" || !/^[A-Za-z0-9+/]{32}$/.test(token)) return null;
+    return { token, defaultEnabled: automaticUpdates === true };
   } catch {
     return null;
   }
 }
 
 export function watchManagedUpdates(run, isBusy) {
+  let installed;
   let checking = false;
-  async function schedule() {
-    if (!await updateToken()) return;
-    if (!await chrome.alarms.get(regularCheck)) {
+  async function state() {
+    const managed = await (installed ??= installation());
+    if (!managed) return { supported: false, enabled: false };
+    const { automaticUpdates } = await chrome.storage.local.get("automaticUpdates");
+    const enabled = typeof automaticUpdates === "boolean" ? automaticUpdates : managed.defaultEnabled;
+    return { supported: true, enabled, token: managed.token };
+  }
+
+  async function syncAlarms(enabled) {
+    if (!enabled) {
+      await Promise.all([chrome.alarms.clear(regularCheck), chrome.alarms.clear(deferredCheck)]);
+    } else if (!await chrome.alarms.get(regularCheck)) {
       await chrome.alarms.create(regularCheck, { delayInMinutes: 1, periodInMinutes: 360 });
     }
   }
@@ -28,13 +39,12 @@ export function watchManagedUpdates(run, isBusy) {
     if (checking) return;
     checking = true;
     try {
-      const token = await updateToken();
-      if (!token) {
-        await chrome.alarms.clear(regularCheck);
-        await chrome.alarms.clear(deferredCheck);
-        return;
-      }
       await run(async () => {
+        const { enabled, token } = await state();
+        if (!enabled) {
+          await syncAlarms(false);
+          return;
+        }
         if (isBusy()) {
           await chrome.alarms.create(deferredCheck, { delayInMinutes: 5 });
           return;
@@ -49,7 +59,21 @@ export function watchManagedUpdates(run, isBusy) {
   chrome.alarms.onAlarm.addListener(({ name }) => {
     if (name === regularCheck || name === deferredCheck) return check().catch(() => {});
   });
-  const ensureAlarm = () => schedule().catch(() => {});
+  const ensureAlarm = () => run(async () => syncAlarms((await state()).enabled)).catch(() => {});
   chrome.runtime.onStartup.addListener(ensureAlarm);
   chrome.runtime.onInstalled.addListener(ensureAlarm);
+
+  return {
+    async getSettings() {
+      const { supported, enabled } = await state();
+      return { supported, enabled };
+    },
+    async setEnabled(enabled) {
+      const { supported } = await state();
+      if (!supported || typeof enabled !== "boolean") return { supported, enabled: false };
+      await chrome.storage.local.set({ automaticUpdates: enabled });
+      await syncAlarms(enabled);
+      return { supported, enabled };
+    },
+  };
 }

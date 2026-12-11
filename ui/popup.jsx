@@ -1,5 +1,5 @@
 import { locale, t } from "../extension/i18n.js";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { Highlight, HighlightItem } from "@animate-ui/react/primitives/effects/highlight";
 import { Blur } from "@animate-ui/react/primitives/effects/blur";
@@ -12,7 +12,7 @@ import { gsap } from "gsap";
 import { qualities, qualityLabel, videoId } from "../extension/video.js";
 import { downloadLocations } from "../extension/download-options.js";
 import { checkForUpdate } from "../extension/releases.js";
-import { elapsed, useSpool } from "./use-spool.js";
+import { command, elapsed, useSpool } from "./use-spool.js";
 
 function Icon({ name }) {
   return <svg aria-hidden="true" focusable="false"><use href={`assets/icons.svg#${name}`} /></svg>;
@@ -130,17 +130,67 @@ function Notice({ notice, onDismiss }) {
   );
 }
 
-function DownloadSettings({ open, onOpenChange, spool }) {
+function AutomaticUpdates() {
+  const label = useId();
+  const description = useId();
+  const [setting, setSetting] = useState(null);
+  const [error, setError] = useState(false);
+  const [busy, setBusy] = useState(true);
+  const saving = useRef(false);
+
+  useEffect(() => {
+    let mounted = true;
+    command("updateSettings")
+      .then(value => { if (mounted) setSetting(value); })
+      .catch(() => { if (mounted) setError(true); })
+      .finally(() => { if (mounted) setBusy(false); });
+    return () => { mounted = false; };
+  }, []);
+
+  async function toggle() {
+    if (!setting?.supported || busy || saving.current) return;
+    saving.current = true;
+    setBusy(true);
+    setError(false);
+    try {
+      setSetting(await command("setAutomaticUpdates", { enabled: !setting.enabled }));
+    } catch {
+      setError(true);
+    } finally {
+      saving.current = false;
+      setBusy(false);
+    }
+  }
+
+  return (
+    <div className="automatic-updates">
+      <div>
+        <p id={label} className="field-label">{t("automaticUpdates")}</p>
+        <p id={description} className="settings-detail" aria-live="polite">
+          {t(error ? "automaticUpdatesFailed" : setting?.supported === false
+            ? "automaticUpdatesRequiresSetup" : "automaticUpdatesDescription")}
+        </p>
+      </div>
+      <button className="update-switch" type="button" role="switch"
+        aria-checked={Boolean(setting?.enabled)} aria-labelledby={label} aria-describedby={description}
+        aria-disabled={busy || !setting?.supported} onClick={toggle}>
+        <span />
+      </button>
+    </div>
+  );
+}
+
+function Settings({ open, onOpenChange, spool }) {
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
-      <Dialog.Trigger className="icon-button settings-toggle" aria-label={t("downloadSettings")} title={t("downloadSettings")}>
+      <Dialog.Trigger className="icon-button settings-toggle" aria-label={t("settings")} title={t("settings")}>
         <Icon name="sliders" />
       </Dialog.Trigger>
       <Dialog.Portal>
         <Dialog.Backdrop className="settings-backdrop" transition={tween} />
         <Dialog.Popup className="settings-dialog" from="bottom" transition={tween}>
           <div className="settings-heading">
-            <Dialog.Title>{t("downloadSettings")}</Dialog.Title>
+            <Dialog.Title>{t("settings")}</Dialog.Title>
             <Dialog.Close className="icon-button" aria-label={t("closeSettings")}><Icon name="close" /></Dialog.Close>
           </div>
           <p className="field-label" id="location-label">{t("downloadLocation")}</p>
@@ -152,6 +202,7 @@ function DownloadSettings({ open, onOpenChange, spool }) {
               </Radio.Root>
             ))}
           </RadioGroup>
+          {open && <AutomaticUpdates />}
           {open && spool.notice && <Notice notice={spool.notice} onDismiss={spool.dismiss} />}
         </Dialog.Popup>
       </Dialog.Portal>
@@ -260,7 +311,7 @@ function Popup() {
       <header>
         <div className="brand"><img src="assets/icon-48.png" alt="" />Spool</div>
         <div className="header-actions">
-          {!history && <DownloadSettings open={settingsOpen} spool={spool} onOpenChange={open => {
+          {!history && <Settings open={settingsOpen} spool={spool} onOpenChange={open => {
             spool.changeNoticeScope(open ? "settings" : "download");
             setSettingsOpen(open);
           }} />}

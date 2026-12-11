@@ -91,10 +91,20 @@ internal static class PackageFiles
         return manifest.TryGetValue(key, out value) ? Json.Serialize(value) : "";
     }
 
-    internal static string ReadToken()
+    internal static ManagedInstallation ReadManagedInstallation()
     {
         var marker = Path.Combine(Extension, Marker);
-        return File.Exists(marker) ? Text(ReadObject(File.ReadAllText(marker)), "token") : null;
+        if (!File.Exists(marker)) return null;
+        if ((File.GetAttributes(marker) & FileAttributes.ReparsePoint) != 0)
+            throw new IOException("The Spool update marker cannot be a link.");
+        var values = ReadObject(File.ReadAllText(marker));
+        var token = Text(values, "token");
+        if (token == null || !Regex.IsMatch(token, @"\A[A-Za-z0-9+/]{32}\z")) return null;
+
+        object enabled;
+        // Version 3.7.0 wrote the token only for installs that opted in.
+        var optedIn = !values.TryGetValue("automaticUpdates", out enabled) || (enabled is bool && (bool)enabled);
+        return new ManagedInstallation(token, optedIn);
     }
 
     internal static string CreateToken()
@@ -104,13 +114,12 @@ internal static class PackageFiles
         return Convert.ToBase64String(bytes);
     }
 
-    internal static void WriteToken(string directory, string token)
+    internal static void WriteManagedInstallation(string directory, ManagedInstallation managed)
     {
         var marker = Path.Combine(directory, Marker);
         if (File.Exists(marker) && (File.GetAttributes(marker) & FileAttributes.ReparsePoint) != 0)
             throw new IOException("The Spool update marker cannot be a link.");
-        if (token == null) File.Delete(marker);
-        else File.WriteAllText(marker, Json.Serialize(new { token = token }));
+        File.WriteAllText(marker, Json.Serialize(new { token = managed.Token, automaticUpdates = managed.AutomaticUpdates }));
     }
 
     internal static string Stage(Stream stream)
@@ -186,5 +195,17 @@ internal static class PackageFiles
             throw new IOException("Unexpected Spool staging path.");
         CheckDirectory(resolved);
         if (Directory.Exists(resolved)) Directory.Delete(resolved, true);
+    }
+}
+
+internal sealed class ManagedInstallation
+{
+    internal readonly string Token;
+    internal readonly bool AutomaticUpdates;
+
+    internal ManagedInstallation(string token, bool automaticUpdates)
+    {
+        Token = token;
+        AutomaticUpdates = automaticUpdates;
     }
 }
