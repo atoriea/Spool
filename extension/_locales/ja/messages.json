@@ -14,6 +14,41 @@
   "fileFormat": {
     "message": "ファイル形式"
   },
+  "downloadSettings": {
+    "message": "ダウンロード設定"
+  },
+  "closeSettings": {
+    "message": "設定を閉じる"
+  },
+  "updateAvailable": {
+    "message": "Spool $VERSION$ に更新",
+    "placeholders": {
+      "version": {
+        "content": "$1"
+      }
+    }
+  },
+  "downloadLocation": {
+    "message": "保存先"
+  },
+  "spoolFolder": {
+    "message": "Spool フォルダー"
+  },
+  "chromeFolder": {
+    "message": "Chrome の既定フォルダー"
+  },
+  "askLocation": {
+    "message": "保存時に確認"
+  },
+  "connecting": {
+    "message": "接続中"
+  },
+  "hostConnectionFailed": {
+    "message": "Spool に接続できませんでした。拡張機能を再読み込みして、もう一度お試しください。"
+  },
+  "engineConnectionFailed": {
+    "message": "ダウンロードエンジンに接続できませんでした。もう一度お試しください。"
+  },
   "video": {
     "message": "動画"
   },
@@ -53,7 +88,7 @@
     "message": "保存中"
   },
   "background": {
-    "message": "ポップアップを閉じてもダウンロードは続きます。"
+    "message": "パネルを閉じてもダウンロードは続きます。"
   },
   "cancel": {
     "message": "キャンセル"
@@ -94,9 +129,6 @@
   "back": {
     "message": "戻る"
   },
-  "openYoutube": {
-    "message": "YouTube を開く"
-  },
   "youtubeLink": {
     "message": "YouTube 動画のリンク"
   },
@@ -114,9 +146,6 @@
   },
   "editVideoLink": {
     "message": "動画リンクを変更"
-  },
-  "editLink": {
-    "message": "リンクを変更"
   },
   "dismiss": {
     "message": "通知を閉じる"
@@ -175,9 +204,6 @@
   },
   "folderFailed": {
     "message": "フォルダを開けませんでした"
-  },
-  "youtubeFailed": {
-    "message": "YouTube を開けませんでした"
   },
   "incompleteFile": {
     "message": "ファイルの一部が欠けています。もう一度お試しください。"

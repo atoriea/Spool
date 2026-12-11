@@ -1,6 +1,6 @@
 # Media components
 
-The popup also bundles React, React DOM, Scheduler, GSAP, Animate UI and Motion with their runtime dependencies. [Popup notices and licenses](POPUP-LICENSES.txt)
+The side panel bundles React, React DOM, Scheduler, GSAP, Animate UI, Base UI and Motion with their runtime dependencies. [Panel notices and licenses](POPUP-LICENSES.txt)
 
 Spool includes Mediabunny 1.66.5 and @mediabunny/mp3-encoder 1.66.5 by Vanilagy and contributors. Both are distributed under the Mozilla Public License 2.0. The MP3 module's package import is changed to a relative import of the bundled Mediabunny module. The worker is copied from the published package. The corresponding package source, including the original TypeScript, is available in the versioned archives. [Mediabunny source](https://registry.npmjs.org/mediabunny/-/mediabunny-1.66.5.tgz) · [MP3 wrapper and worker source](https://registry.npmjs.org/@mediabunny/mp3-encoder/-/mp3-encoder-1.66.5.tgz) · [MPL 2.0](MPL-2.0.txt)
 

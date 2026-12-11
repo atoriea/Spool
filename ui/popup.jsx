@@ -1,40 +1,95 @@
 import { locale, t } from "../extension/i18n.js";
-import { useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { Highlight, HighlightItem } from "@animate-ui/react/primitives/effects/highlight";
+import { Blur } from "@animate-ui/react/primitives/effects/blur";
+import { Dialog } from "@animate-ui/react/primitives/base-ui/dialog";
+import { Radio } from "@animate-ui/react/primitives/base-ui/radio";
+import { RadioGroup } from "@animate-ui/react/primitives/base-ui/radio-group";
+import { Select } from "@animate-ui/react/primitives/base-ui/select";
+import { useShouldReduceMotion } from "@animate-ui/react/utils/motion";
 import { gsap } from "gsap";
 import { qualities, qualityLabel, videoId } from "../extension/video.js";
+import { downloadLocations } from "../extension/download-options.js";
+import { checkForUpdate } from "../extension/releases.js";
 import { elapsed, useSpool } from "./use-spool.js";
 
 function Icon({ name }) {
   return <svg aria-hidden="true" focusable="false"><use href={`assets/icons.svg#${name}`} /></svg>;
 }
 
-function Reel({ video, running }) {
-  const spindle = useRef(null);
-  const [failed, setFailed] = useState(null);
-  const hasCover = video && failed !== video.videoId;
+const tween = { type: "tween", duration: 0.24, ease: [0.22, 0.61, 0.36, 1] };
+
+function ChangingLabel({ children }) {
+  const reduce = useShouldReduceMotion();
+  if (reduce) return <span>{children}</span>;
+  return <Blur key={children} asChild initialBlur={2.5} transition={tween}><span>{children}</span></Blur>;
+}
+
+function useReveal(value) {
+  const element = useRef(null);
   useLayoutEffect(() => {
-    if (!running) return;
+    if (!element.current) return;
     const motion = gsap.matchMedia();
     motion.add("(prefers-reduced-motion: no-preference)", () => {
-      gsap.to(spindle.current, { rotation: "+=360", repeat: -1, duration: 5, ease: "none" });
+      gsap.from(element.current, {
+        opacity: 0.3, y: 3, filter: "blur(3px)", duration: 0.28,
+        ease: "power2.out", clearProps: "opacity,transform,filter",
+      });
     });
     return () => motion.revert();
-  }, [running]);
+  }, [value]);
+  return element;
+}
+
+function Hero({ video, title, detail, onEdit }) {
+  const [loaded, setLoaded] = useState(null);
+  const id = video?.videoId;
+  const heading = useReveal(title);
+  const subtitle = useReveal(detail);
   return (
-    <div className="media-art" data-cover={Boolean(hasCover)} aria-hidden="true">
-      <div className="reel-shadow" />
-      <div className="reel">
-        <div className="reel-face">
-          <div className="spindle" ref={spindle}>
-            <i className="port" /><i className="port" /><i className="port" />
-            <i className="hub" />
-          </div>
+    <section className="hero">
+      {id && <img key={id} className="cover" data-loaded={loaded === id} alt="" referrerPolicy="no-referrer"
+        src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} onLoad={() => setLoaded(id)}
+        onError={({ currentTarget }) => {
+          setLoaded(null);
+          if (currentTarget.src.endsWith("/hqdefault.jpg")) currentTarget.src = `https://i.ytimg.com/vi/${id}/mqdefault.jpg`;
+        }} />}
+      <div className="hero-info">
+        <div className="title-row">
+          <h1 ref={heading} className={video ? "video-title" : undefined} title={video?.title}>{title}</h1>
+          {onEdit && <button className="icon-button" type="button" onClick={onEdit}
+            aria-label={t("editVideoLink")} title={t("editVideoLink")}><Icon name="link" /></button>}
         </div>
+        {detail && <p className="hero-detail" ref={subtitle}>{detail}</p>}
       </div>
-      {hasCover && <img key={video.videoId} className="cover" alt="" referrerPolicy="no-referrer"
-        src={`https://i.ytimg.com/vi/${video.videoId}/mqdefault.jpg`} onError={() => setFailed(video.videoId)} />}
+    </section>
+  );
+}
+
+function PanelSelect({ id, label, choices, value, disabled, onChange }) {
+  return (
+    <div className="setting-row">
+      <Select.Root id={id} items={Object.fromEntries(choices)} value={value} onValueChange={onChange} disabled={disabled} modal={false}>
+        <Select.Label className="field-label"><ChangingLabel>{label}</ChangingLabel></Select.Label>
+        <Select.Trigger className="select-trigger">
+          <Select.Value /><Icon name="chevron" />
+        </Select.Trigger>
+        <Select.Portal>
+          <Select.Positioner className="select-positioner" align="end" sideOffset={6} alignItemWithTrigger={false}>
+            <Select.Popup className="select-popup" transition={tween}>
+              <Select.List className="select-list">
+                {choices.map(([key, text]) => (
+                  <Select.Item key={key} value={key} className="select-option">
+                    <Select.ItemText>{text}</Select.ItemText>
+                    <Select.ItemIndicator className="option-check" animation="draw" transition={tween}><Icon name="check" /></Select.ItemIndicator>
+                  </Select.Item>
+                ))}
+              </Select.List>
+            </Select.Popup>
+          </Select.Positioner>
+        </Select.Portal>
+      </Select.Root>
     </div>
   );
 }
@@ -43,31 +98,64 @@ function Options({ preferences, disabled, onChange }) {
   const { format } = preferences;
   return (
     <div className="options">
-      <div role="group" aria-label={t("fileFormat")} className="format-track">
+      <div role="group" aria-labelledby="format-label">
+        <p className="field-label" id="format-label">{t("fileFormat")}</p>
         <Highlight mode="parent" controlledItems value={format} click={false}
-          className="format-highlight" containerClassName="format-switch">
+          transition={tween} className="format-highlight" containerClassName="format-switch">
           {Object.keys(qualities).map(type => (
             <HighlightItem key={type} value={type} asChild>
               <button type="button" data-format={type} aria-pressed={format === type}
+                aria-label={`${type.toUpperCase()} ${type === "mp4" ? t("video") : t("audio")}`}
                 disabled={disabled} onClick={() => onChange({ ...preferences, format: type })}>
-                <Icon name={type === "mp4" ? "video" : "audio"} />
-                {type === "mp4" ? t("video") : t("audio")} <small>{type.toUpperCase()}</small>
+                <Icon name={type === "mp4" ? "video" : "audio"} />{type.toUpperCase()}
               </button>
             </HighlightItem>
           ))}
         </Highlight>
       </div>
-      <div className="quality-row">
-        <label htmlFor="quality"><Icon name="sliders" />{format === "mp4" ? t("videoQuality") : t("audioQuality")}</label>
-        <div className="select-wrap">
-          <select id="quality" disabled={disabled} value={preferences[format]}
-            onChange={e => onChange({ ...preferences, [format]: e.target.value })}>
-            {qualities[format].map(([value, label]) => <option key={value} value={value}>{label}</option>)}
-          </select>
-          <Icon name="chevron" />
-        </div>
-      </div>
+      <PanelSelect key={format} id="quality" label={format === "mp4" ? t("videoQuality") : t("audioQuality")}
+        value={preferences[format]} choices={qualities[format]} disabled={disabled}
+        onChange={value => onChange({ ...preferences, [format]: value })} />
     </div>
+  );
+}
+
+function Notice({ notice, onDismiss }) {
+  const element = useReveal(notice);
+  return (
+    <div ref={element} className="notice" role="status" data-error={!!notice.error}>
+      <div><strong>{notice.title}</strong>{notice.detail && <p>{notice.detail}</p>}</div>
+      <button className="icon-button" onClick={onDismiss} aria-label={t("dismiss")}><Icon name="close" /></button>
+    </div>
+  );
+}
+
+function DownloadSettings({ open, onOpenChange, spool }) {
+  return (
+    <Dialog.Root open={open} onOpenChange={onOpenChange}>
+      <Dialog.Trigger className="icon-button settings-toggle" aria-label={t("downloadSettings")} title={t("downloadSettings")}>
+        <Icon name="sliders" />
+      </Dialog.Trigger>
+      <Dialog.Portal>
+        <Dialog.Backdrop className="settings-backdrop" transition={tween} />
+        <Dialog.Popup className="settings-dialog" from="bottom" transition={tween}>
+          <div className="settings-heading">
+            <Dialog.Title>{t("downloadSettings")}</Dialog.Title>
+            <Dialog.Close className="icon-button" aria-label={t("closeSettings")}><Icon name="close" /></Dialog.Close>
+          </div>
+          <p className="field-label" id="location-label">{t("downloadLocation")}</p>
+          <RadioGroup className="location-options" aria-labelledby="location-label" disabled={!spool.ready}
+            value={spool.downloadLocation} onValueChange={spool.rememberLocation}>
+            {downloadLocations.map(([key, label]) => (
+              <Radio.Root key={key} value={key} className="location-choice" render={<button />} nativeButton>
+                {t(label)}<Radio.Indicator className="location-check" transition={tween}><Icon name="check" /></Radio.Indicator>
+              </Radio.Root>
+            ))}
+          </RadioGroup>
+          {open && spool.notice && <Notice notice={spool.notice} onDismiss={spool.dismiss} />}
+        </Dialog.Popup>
+      </Dialog.Portal>
+    </Dialog.Root>
   );
 }
 
@@ -75,7 +163,7 @@ function Progress({ job, onCancel }) {
   return (
     <section className="progress-panel">
       <div className="progress-title">
-        <strong id="stage" role="status">{t(job.stage) || t("working")}</strong>
+        <strong id="stage" role="status"><ChangingLabel>{t(job.stage) || t("working")}</ChangingLabel></strong>
         <span>{job.percent != null && job.percent + "%"}</span>
       </div>
       <progress aria-labelledby="stage" value={job.percent ?? undefined} max="100" />
@@ -117,26 +205,28 @@ function History({ jobs, busy, onRetry }) {
 function Popup() {
   const spool = useSpool();
   const [history, setHistory] = useState(false);
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const [update, setUpdate] = useState(null);
   const [editing, setEditing] = useState(false);
   const [url, setUrl] = useState("");
   const [invalid, setInvalid] = useState(false);
   const input = useRef(null);
   const primary = useRef(null);
-  const main = useRef(null);
+  const main = useReveal(history);
   const { active, preferences, selected } = spool;
   const entering = !active && (editing || !selected);
   const video = active || (entering ? null : selected);
-  const busy = !!active || spool.pending || !spool.ready;
+  const busy = !!active || spool.pending || !spool.ready || !spool.connected;
   const format = active?.format || preferences.format;
   const title = video?.title || (format === "mp3" ? t("saveAudio") : t("saveVideo"));
 
-  useLayoutEffect(() => {
-    const motion = gsap.matchMedia();
-    motion.add("(prefers-reduced-motion: no-preference)", () => {
-      gsap.from(main.current, { y: 5, opacity: 0.6, duration: 0.25, ease: "power2.out", clearProps: "transform,opacity" });
-    });
-    return () => motion.revert();
-  }, [history]);
+  const detail = active ? [active.format.toUpperCase(), qualityLabel(active.format, active.quality)].join(" · ") : video?.channel;
+
+  useEffect(() => {
+    let mounted = true;
+    checkForUpdate().then(available => { if (mounted) setUpdate(available); });
+    return () => { mounted = false; };
+  }, []);
 
   function applyLink() {
     const value = url.trim();
@@ -159,6 +249,7 @@ function Popup() {
     requestAnimationFrame(() => { input.current?.focus(); input.current?.select(); });
   }
   function retry(job) {
+    spool.changeNoticeScope("download");
     setHistory(false);
     setEditing(false);
     setInvalid(false);
@@ -167,26 +258,31 @@ function Popup() {
   return (
     <div className="app">
       <header>
-        <div className="brand"><span className="brand-mark" aria-hidden="true"><i /><i /></span>Spool</div>
-        <button className="history-toggle" aria-expanded={history} aria-controls="popup-view" onClick={() => setHistory(!history)}>
-          <Icon name={history ? "back" : "history"} />{history ? t("back") : t("history")}
-        </button>
+        <div className="brand"><img src="assets/icon-48.png" alt="" />Spool</div>
+        <div className="header-actions">
+          {!history && <DownloadSettings open={settingsOpen} spool={spool} onOpenChange={open => {
+            spool.changeNoticeScope(open ? "settings" : "download");
+            setSettingsOpen(open);
+          }} />}
+          <button className="history-toggle" aria-expanded={history} aria-controls="popup-view" onClick={() => {
+            spool.changeNoticeScope(history ? "download" : "history");
+            setHistory(!history);
+          }}>
+            <Icon name={history ? "back" : "history"} /><ChangingLabel>{history ? t("back") : t("history")}</ChangingLabel>
+          </button>
+        </div>
       </header>
-      <main ref={main} id="popup-view">
+      <main key={history ? "history" : "download"} ref={main} id="popup-view">
         {history ? <History jobs={spool.jobs} busy={busy} onRetry={retry} /> : (
           <>
-            <section className="hero">
-              <div className="hero-info">
-                <button className="platform" onClick={spool.youtube} aria-label={t("openYoutube")} title={t("openYoutube")}>YouTube <Icon name="external" /></button>
-                <h1 className={video ? "video-title" : ""} title={video?.title}>{title}</h1>
-                {video && <p className="hero-detail">{active ? [active.format.toUpperCase(), qualityLabel(active.format, active.quality)].join(" · ") : selected?.channel}</p>}
-              </div>
-              <Reel video={video} running={!!active} />
-            </section>
+            {update && <a className="update-link" href={update.url} target="_blank" rel="noopener noreferrer">
+              {t("updateAvailable", update.version)}<Icon name="external" />
+            </a>}
+            <Hero video={video} title={title} detail={detail} onEdit={!active && !entering ? editLink : undefined} />
             {active ? <Progress job={active} onCancel={spool.cancel} /> : (
               <>
-                {entering ? (
-                  <form onSubmit={e => { e.preventDefault(); if (applyLink()) requestAnimationFrame(() => primary.current?.focus()); }}>
+                {entering && (
+                  <form className="source-field" onSubmit={e => { e.preventDefault(); if (applyLink()) requestAnimationFrame(() => primary.current?.focus()); }}>
                     <div className="url-field" data-invalid={invalid}>
                       <Icon name="link" />
                       <input id="url" ref={input} aria-label={t("youtubeLink")} inputMode="url" autoComplete="off" spellCheck={false}
@@ -198,30 +294,24 @@ function Popup() {
                     </div>
                     {invalid && <p id="link-error" className="error" role="alert">{t("invalidLink")}</p>}
                   </form>
-                ) : (
-                  <button className="source-row" onClick={editLink} aria-label={t("editVideoLink")}>
-                    <Icon name="link" /><span>youtu.be/{selected.videoId}</span><strong>{t("editLink")}</strong>
-                  </button>
                 )}
                 <Options preferences={preferences} disabled={busy} onChange={spool.remember} />
               </>
             )}
           </>
         )}
-        {spool.notice && <div className="notice" role="status" data-error={!!spool.notice.error}>
-          <div><strong>{spool.notice.title}</strong><p>{spool.notice.detail}</p></div>
-          <button className="icon-button" onClick={spool.dismiss} aria-label={t("dismiss")}><Icon name="close" /></button>
-        </div>}
-        <footer>
-          {!history && !active && <button id="primary" className="primary" ref={primary} disabled={busy}
-            onClick={() => spool.start(entering ? applyLink() : selected)}>
-            <Icon name="down" />{spool.pending ? t("pending") : t("download")}
-          </button>}
-          <button className={history || active ? "folder labeled" : "folder"} onClick={spool.folder} title={t("folder")} aria-label={t("folder")}>
-            <Icon name="folder" />{(history || active) && t("folder")}
-          </button>
-        </footer>
       </main>
+      {!settingsOpen && spool.notice && <div className="toast"><Notice notice={spool.notice} onDismiss={spool.dismiss} /></div>}
+      <footer>
+        {!history && !active && <button id="primary" className="primary" ref={primary} disabled={busy}
+          onClick={() => spool.start(entering ? applyLink() : selected)}>
+          <Icon name="down" /><ChangingLabel>{spool.pending ? t("pending") : t(spool.connected ? "download" : "connecting")}</ChangingLabel>
+        </button>}
+        <button className={history || active ? "folder labeled" : "folder"} disabled={!spool.connected}
+          onClick={spool.folder} title={t("folder")} aria-label={t("folder")}>
+          <Icon name="folder" />{(history || active) && t("folder")}
+        </button>
+      </footer>
     </div>
   );
 }

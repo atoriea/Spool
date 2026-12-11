@@ -14,6 +14,41 @@
   "fileFormat": {
     "message": "파일 형식"
   },
+  "downloadSettings": {
+    "message": "다운로드 설정"
+  },
+  "closeSettings": {
+    "message": "설정 닫기"
+  },
+  "updateAvailable": {
+    "message": "Spool $VERSION$ 업데이트",
+    "placeholders": {
+      "version": {
+        "content": "$1"
+      }
+    }
+  },
+  "downloadLocation": {
+    "message": "저장 위치"
+  },
+  "spoolFolder": {
+    "message": "Spool 폴더"
+  },
+  "chromeFolder": {
+    "message": "Chrome 기본 폴더"
+  },
+  "askLocation": {
+    "message": "저장할 때 묻기"
+  },
+  "connecting": {
+    "message": "연결 중"
+  },
+  "hostConnectionFailed": {
+    "message": "Spool 서비스에 연결할 수 없어요. 확장 프로그램을 새로고침한 뒤 다시 시도해 주세요."
+  },
+  "engineConnectionFailed": {
+    "message": "다운로드 엔진에 연결할 수 없어요. 다시 시도해 주세요."
+  },
   "video": {
     "message": "동영상"
   },
@@ -53,7 +88,7 @@
     "message": "저장 중"
   },
   "background": {
-    "message": "팝업을 닫아도 계속 저장해요."
+    "message": "패널을 닫아도 계속 저장해요."
   },
   "cancel": {
     "message": "취소"
@@ -94,9 +129,6 @@
   "back": {
     "message": "돌아가기"
   },
-  "openYoutube": {
-    "message": "YouTube 열기"
-  },
   "youtubeLink": {
     "message": "YouTube 영상 링크"
   },
@@ -114,9 +146,6 @@
   },
   "editVideoLink": {
     "message": "영상 링크 변경"
-  },
-  "editLink": {
-    "message": "링크 변경"
   },
   "dismiss": {
     "message": "알림 닫기"
@@ -175,9 +204,6 @@
   },
   "folderFailed": {
     "message": "폴더를 열 수 없어요"
-  },
-  "youtubeFailed": {
-    "message": "YouTube를 열 수 없어요"
   },
   "incompleteFile": {
     "message": "파일의 일부가 누락됐어요. 다시 시도해 주세요."

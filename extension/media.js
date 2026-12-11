@@ -268,6 +268,7 @@ async function direct(job, controller, source) {
 
 async function handle(m, sender) {
   if (sender.url !== chrome.runtime.getURL("background.js")) return {};
+  if (m.cmd === "ready") return { ready: true };
   if (m.cmd === "start") {
     if (transferController) throw new Error(t("alreadyRunning"));
     transferController = new AbortController();

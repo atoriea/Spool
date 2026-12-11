@@ -1,6 +1,6 @@
 {
   "name": "spool-popup",
-  "version": "3.6.1",
+  "version": "3.6.2",
   "private": true,
   "type": "module",
   "scripts": {
@@ -9,6 +9,7 @@
   },
   "dependencies": {
     "@animate-ui/react": "2.4.6",
+    "@base-ui/react": "1.8.0",
     "gsap": "3.15.1",
     "motion": "14.14.0",
     "react": "19.3.1",

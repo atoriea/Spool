@@ -2,6 +2,8 @@ import { t } from "./i18n.js";
 import { qualities, videoId } from "./video.js";
 import { tabSource } from "./source.js";
 import { requestMediaPart } from "./tab-media.js";
+import { hasMediaDocument, prepareMediaDocument } from "./media-connection.js";
+import { downloadOptions, normalizeDownloadLocation } from "./download-options.js";
 import {
   mediaRequestKey,
   observedMedia,
@@ -50,10 +52,7 @@ async function finish(job, status, message = "") {
   await publish();
   await chrome.action.setBadgeText({ text: "" });
   await chrome.alarms.clear("spool-watch");
-  if (
-    (await chrome.runtime.getContexts({ contextTypes: ["OFFSCREEN_DOCUMENT"] }))
-      .length
-  ) {
+  if (await hasMediaDocument()) {
     await chrome.runtime
       .sendMessage({ to: "media", cmd: "release", id: job.id })
       .catch(() => {});
@@ -82,10 +81,7 @@ async function reconcile() {
   const job = active();
   if (!job) return;
   if (Number.isInteger(job.downloadId)) return checkDownload(job);
-  const running =
-    job.mode === "direct" &&
-    (await chrome.runtime.getContexts({ contextTypes: ["OFFSCREEN_DOCUMENT"] }))
-      .length > 0;
+  const running = job.mode === "direct" && await hasMediaDocument();
   if (!running || Date.now() - (job.updated || job.created) > 150000) {
     await finish(
       job,
@@ -181,6 +177,7 @@ async function start(request) {
     videoId: id,
     format,
     quality,
+    downloadLocation: normalizeDownloadLocation(request.downloadLocation),
     title: String(request.title || t("youtubeVideo")).slice(0, 240),
     created: Date.now(),
     status: "active",
@@ -191,19 +188,6 @@ async function start(request) {
   jobs = [job, ...jobs].slice(0, 30);
   try {
     await chrome.alarms.create("spool-watch", { periodInMinutes: 0.5 });
-    if (
-      !(
-        await chrome.runtime.getContexts({
-          contextTypes: ["OFFSCREEN_DOCUMENT"],
-        })
-      ).length
-    ) {
-      await chrome.offscreen.createDocument({
-        url: "media.html",
-        reasons: ["BLOBS", "WORKERS"],
-        justification: "Export video and audio tracks to local files.",
-      });
-    }
     await publish();
     const [tab] = await chrome.tabs.query({
       active: true,
@@ -232,12 +216,14 @@ async function start(request) {
     if (!source) source = await readTemporarySource(id).catch(() => null);
     if (source?.unavailable)
       throw new Error(t("restricted"));
+    if (!await prepareMediaDocument().catch(() => false))
+      throw new Error(t("engineConnectionFailed"));
     const reply = await chrome.runtime.sendMessage({
       to: "media",
       cmd: "start",
       job,
       source,
-    });
+    }).catch(() => { throw new Error(t("engineConnectionFailed")); });
     if (!reply?.accepted)
       throw new Error(reply?.error || t("engineFailed"));
     await chrome.action.setBadgeBackgroundColor({ color: "#c6420a" });
@@ -248,15 +234,23 @@ async function start(request) {
     throw error;
   }
 }
-function safeName(title) {
-  return (
-    title
-      .replace(/[<>:"/\\|?*\u0000-\u001f]/g, " ")
-      .replace(/\s+/g, " ")
-      .trim()
-      .slice(0, 110)
-      .replace(/[. ]+$/, "") || "YouTube"
-  );
+async function saveFile(job, url) {
+  let downloadId;
+  try {
+    downloadId = await chrome.downloads.download(downloadOptions(job, url));
+  } catch (error) {
+    await run(() => active()?.id === job.id && finish(job, "error", error.message));
+    return;
+  }
+  await run(async () => {
+    if (active()?.id !== job.id) {
+      await chrome.downloads.cancel(downloadId).catch(() => {});
+      return;
+    }
+    job.downloadId = downloadId;
+    await publish();
+    await checkDownload(job);
+  });
 }
 async function handle(m, sender) {
   if (sender.url === popup) {
@@ -288,12 +282,14 @@ async function handle(m, sender) {
     m.cmd === "progress" &&
     ["prepare", "transfer", "process"].includes(m.stage)
   ) {
-    job.stage = m.stage;
-    job.percent = Number.isFinite(m.percent)
-      ? Math.max(0, Math.min(99, Math.round(m.percent)))
-      : null;
-    if (typeof m.title === "string" && m.title)
-      job.title = m.title.slice(0, 240);
+    if (job.stage !== "saving") {
+      job.stage = m.stage;
+      job.percent = Number.isFinite(m.percent)
+        ? Math.max(0, Math.min(99, Math.round(m.percent)))
+        : null;
+      if (typeof m.title === "string" && m.title)
+        job.title = m.title.slice(0, 240);
+    }
     job.updated = Date.now();
     await publish();
   } else if (m.cmd === "error") {
@@ -304,17 +300,14 @@ async function handle(m, sender) {
     );
   } else if (
     m.cmd === "file" &&
+    job.stage !== "saving" &&
     m.url?.startsWith("blob:chrome-extension://" + chrome.runtime.id + "/")
   ) {
-    job.downloadId = await chrome.downloads.download({
-      url: m.url,
-      conflictAction: "uniquify",
-      filename:
-        "Spool/" + safeName(job.title) + " [" + job.videoId + "]." + job.format,
-    });
     job.stage = "saving";
+    job.percent = null;
+    job.updated = Date.now();
     await publish();
-    await checkDownload(job);
+    return { file: { job, url: m.url } };
   }
   return {};
 }
@@ -358,8 +351,14 @@ chrome.runtime.onMessage.addListener((m, sender, reply) => {
       );
     return true;
   }
-  run(() => handle(m, sender)).then(reply, (error) =>
-    reply({ error: error.message }),
-  );
+  run(() => handle(m, sender)).then(async (result) => {
+    if (!result.file) return result;
+    // Keep the media document waiting for Chrome while the file chooser is open.
+    // Run outside the job queue so its heartbeat and cancel messages can still be handled.
+    await saveFile(result.file.job, result.file.url);
+    return {};
+  }).then(reply, (error) => reply({ error: error.message }));
   return true;
 });
+
+chrome.sidePanel?.setPanelBehavior({ openPanelOnActionClick: true }).catch(console.error);
