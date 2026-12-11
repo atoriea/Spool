@@ -26,6 +26,7 @@ internal sealed class SetupForm : Form
     private readonly Button back;
     private readonly Button manual;
     private Step current;
+    private bool openingChrome;
 
     internal SetupForm() : this(Setup.Install, Setup.OpenExtensionsPage) { }
 
@@ -98,7 +99,7 @@ internal sealed class SetupForm : Form
         manual = MakeButton(actions, L("직접 열었어요", "I opened it", "手動で開きました"), () => ShowStep(Step.DeveloperMode));
         manual.Name = "wizard-manual";
         AcceptButton = next;
-        FormClosing += (sender, args) => { if (current == Step.Preparing) args.Cancel = true; };
+        FormClosing += (sender, args) => { if (current == Step.Preparing || openingChrome) args.Cancel = true; };
         ShowStep(Step.Prepare);
     }
 
@@ -210,7 +211,7 @@ internal sealed class SetupForm : Form
                 }
                 break;
             case Step.OpenChrome:
-                OpenChrome();
+                await OpenChrome();
                 break;
             case Step.DeveloperMode:
                 ShowStep(Step.LoadExtension);
@@ -229,16 +230,25 @@ internal sealed class SetupForm : Form
         ShowStep(current == Step.LoadExtension ? Step.DeveloperMode : Step.OpenChrome);
     }
 
-    private void OpenChrome()
+    private async Task OpenChrome()
     {
+        if (openingChrome) return;
+        openingChrome = true;
+        next.Enabled = false;
+        manual.Visible = false;
+        feedback.Text = L("Chrome을 여는 중…", "Opening Chrome…", "Chrome を開いています…");
         try {
-            if (openChrome()) {
+            if (await Task.Run(openChrome)) {
                 ShowStep(Step.DeveloperMode);
                 return;
             }
         }
         catch (System.ComponentModel.Win32Exception) { }
         catch (System.IO.IOException) { }
+        finally {
+            openingChrome = false;
+            next.Enabled = true;
+        }
 
         feedback.Text = L("Chrome에서 직접 여세요. ", "In Chrome 148 or later, open ", "Chrome 148 以降で開いてください。 ") + Setup.ExtensionsPage;
         manual.Visible = true;

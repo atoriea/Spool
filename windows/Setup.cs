@@ -80,13 +80,12 @@ internal static class Setup
     {
         var executable = FindChrome();
         if (executable == null) return false;
-        using (Process.Start(ChromeStartInfo(executable))) { }
-        return true;
+        return ChromeExtensions.Open(ChromeStartInfo(executable));
     }
 
     internal static ProcessStartInfo ChromeStartInfo(string executable)
     {
-        return new ProcessStartInfo(executable, "--new-window " + ExtensionsPage) {
+        return new ProcessStartInfo(executable, "--new-window about:blank") {
             UseShellExecute = false, WindowStyle = ProcessWindowStyle.Normal
         };
     }

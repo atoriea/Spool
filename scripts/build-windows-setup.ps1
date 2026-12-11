@@ -57,7 +57,8 @@ using System.Reflection;
     $references = @('System.IO.Compression.dll', 'System.Net.Http.dll', 'System.Web.Extensions.dll', 'System.Windows.Forms.dll', 'System.Drawing.dll')
     $arguments = @('/nologo', '/target:winexe', '/platform:anycpu', '/optimize+', '/codepage:65001', "/out:$output", "/win32icon:$icon", "/resource:$bundlePath,Spool.zip")
     $arguments += $references | ForEach-Object { '/reference:' + (Join-Path $framework $_) }
-    $arguments += @('Setup.cs', 'SetupForm.cs', 'AutoUpdater.cs', 'PackageFiles.cs') | ForEach-Object { Join-Path $project "windows/$_" }
+    $arguments += @('UIAutomationClient.dll', 'UIAutomationTypes.dll') | ForEach-Object { '/reference:' + (Join-Path $framework "WPF/$_") }
+    $arguments += @('Setup.cs', 'SetupForm.cs', 'ChromeExtensions.cs', 'AutoUpdater.cs', 'PackageFiles.cs') | ForEach-Object { Join-Path $project "windows/$_" }
     & $compiler @arguments $metadata
     if ($LASTEXITCODE -ne 0) { throw 'Failed to build Spool Setup.' }
     Get-Item -LiteralPath $output
