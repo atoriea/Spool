@@ -1,5 +1,6 @@
 node_modules/
 Spool.zip
+/Spool-Setup.exe
 /Atelier/
 /.github/
 /legacy-v1/

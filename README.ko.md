@@ -4,16 +4,23 @@
 
 Chrome에서 YouTube 영상과 음성을 MP4 또는 MP3로 저장합니다. 다운로드와 변환은 브라우저에서 처리합니다.
 
-## 설치
+## Windows 설치
 
-1. **Spool.zip**을 내려받아 보관할 폴더에 압축을 풉니다. [최신 릴리스](https://github.com/atoriea/Spool/releases/latest)
-2. **Chrome 148 이상**에서 주소창에 `chrome://extensions`를 입력하고, 오른쪽 위의 **개발자 모드**를 켭니다.
-3. **압축해제된 확장 프로그램을 로드합니다**를 눌러 `manifest.json`이 들어 있는 폴더를 선택합니다.
-4. Chrome 도구 모음의 **확장 프로그램** 메뉴에서 **Spool**을 엽니다. 자주 쓰려면 도구 모음에 고정할 수 있습니다.
+1. **Spool-Setup.exe**를 실행합니다. 자동 업데이트를 원하면 체크박스를 선택하고 **설치 준비**를 누릅니다. 설치 파일은 `문서\Spool\Extension`에 저장됩니다. [최신 릴리스](https://github.com/atoriea/Spool/releases/latest)
+2. 자동으로 열리는 **Chrome 148 이상**의 확장 프로그램 화면에서 **개발자 모드**를 켜고 **압축해제된 확장 프로그램을 로드합니다**를 누릅니다.
+3. 폴더 선택 창에 복사된 경로를 붙여넣고 선택합니다. Chrome 도구 모음의 **확장 프로그램** 메뉴에서 **Spool**을 열 수 있습니다.
+
+이 Chrome 등록 단계는 처음 한 번 필요합니다. 설치 창의 **경로 복사**와 **Chrome 열기** 버튼을 다시 사용할 수 있습니다.
+
+### ZIP으로 설치
+
+최신 릴리스에서 **Spool.zip**을 내려받아 압축을 풉니다. Chrome에서 `chrome://extensions`를 열어 **개발자 모드**를 켠 뒤 **압축해제된 확장 프로그램을 로드합니다**로 `manifest.json`이 있는 폴더를 선택합니다.
 
 ## 업데이트
 
-패널에 **Spool 업데이트** 링크가 보이면 GitHub 릴리스에서 새 **Spool.zip**을 받습니다. ZIP을 기존 확장 프로그램 폴더에 풀고, `chrome://extensions`에서 Spool 카드의 새로고침 버튼을 누릅니다.
+Windows 설치 도구에서 자동 업데이트를 선택하면 Spool이 Chrome 실행 중에 약 6시간마다 업데이트를 확인합니다. GitHub에 게시된 ZIP의 체크섬을 확인하고, Spool에서 저장 중인 작업이 끝나면 적용합니다. 권한이 변경되는 버전은 직접 설치해야 합니다.
+
+자동 업데이트를 끄려면 `%LOCALAPPDATA%\Spool\Spool Setup.exe`를 다시 열고 체크박스를 해제한 뒤 **설치 준비**를 누릅니다. ZIP으로 설치한 경우에는 패널의 업데이트 링크에서 새 **Spool.zip**을 받아 기존 확장 프로그램 폴더에 풀고, `chrome://extensions`에서 Spool을 새로고침합니다.
 
 ## 영상 또는 오디오 저장
 
@@ -28,5 +35,7 @@ Spool은 Chrome의 표시 언어에 따라 영어, 한국어, 일본어로 표�
 ## 개발
 
 `npm ci`와 `npm run build`를 실행한 뒤 Chrome에서 `extension` 폴더를 로드하세요. 다운로드 엔진 테스트는 `npm test`로 실행합니다.
+
+Windows 설치 도구를 빌드하려면 `extension` 폴더의 내용으로 `Spool.zip`을 만든 뒤 `./scripts/build-windows-setup.ps1`을 실행합니다.
 
 [서드파티 라이선스 및 고지](extension/vendor/NOTICE.md)

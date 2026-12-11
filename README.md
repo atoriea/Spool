@@ -6,16 +6,23 @@ Save YouTube videos and audio as MP4 or MP3 in Chrome. Spool downloads and conve
 
 ![Spool’s quality menu with the thumbnail for Sintel by the Blender Foundation](preview.png)
 
-## Install
+## Install on Windows
 
-1. Download **Spool.zip** and extract it to a folder you plan to keep. [Latest release](https://github.com/atoriea/Spool/releases/latest)
-2. In **Chrome 148 or later**, open `chrome://extensions` and turn on **Developer mode**.
-3. Click **Load unpacked** and select the folder containing `manifest.json`.
-4. Open **Spool** from Chrome’s **Extensions** menu. You can pin it to the toolbar for quick access.
+1. Download and run **Spool-Setup.exe**. Select the checkbox if you want automatic updates, then click **Set up Spool**. The installer prepares the files in `Documents\Spool\Extension`. [Latest release](https://github.com/atoriea/Spool/releases/latest)
+2. On the extensions page opened by the installer in **Chrome 148 or later**, turn on **Developer mode** and click **Load unpacked**.
+3. Paste the copied path into Chrome’s folder picker and select the folder. Open **Spool** from Chrome’s **Extensions** menu.
+
+Chrome requires this registration once. The installer also has buttons to copy the folder path and reopen the extensions page.
+
+### Install from ZIP
+
+Download **Spool.zip** from the latest release and extract it. In Chrome, open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked**, and select the folder containing `manifest.json`.
 
 ## Update
 
-When the side panel shows an update link, open it and download **Spool.zip** from GitHub. Extract the ZIP into the same extension folder and click the reload button on Spool’s card in `chrome://extensions`.
+If you enable automatic updates in Windows Setup, Spool checks about every six hours while Chrome is running. It verifies the GitHub ZIP checksum and applies the update after the current Spool download finishes. Releases that change permissions require a manual update.
+
+To disable automatic updates, reopen `%LOCALAPPDATA%\Spool\Spool Setup.exe`, clear the checkbox, and click **Set up Spool**. For ZIP installs, follow the link in Spool to download the new ZIP, extract it into the same extension folder, and reload Spool in `chrome://extensions`.
 
 ## Save video or audio
 
@@ -30,5 +37,7 @@ Spool follows Chrome’s display language and supports English, Korean, and Japa
 ## Development
 
 Run `npm ci` and `npm run build`, then load the `extension` folder in Chrome. Run `npm test` to test the download engine.
+
+To build the Windows installer, create `Spool.zip` containing the contents of `extension` and run `./scripts/build-windows-setup.ps1`.
 
 [Third-party notices](extension/vendor/NOTICE.md)

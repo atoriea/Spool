@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "__MSG_extensionName__",
   "description": "__MSG_extensionDescription__",
-  "version": "3.6.3",
+  "version": "3.7.0",
   "minimum_chrome_version": "148",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA5yDuzRfBHwi90e6ffEt/KZ28OcrlRQgAQsSsikktBQiKRawRI9HVXHeGhAod1F7aCm5bSheQs/NyLt+tQ6hS2gDni798FH5iC/hFGjeQ6aVzLLQqInw00uv/FBfNThEmwxAYc5SR2JGljABaI5AHfpLdDSyAgFCR3ODBhYeQ74zqct1AdtN2/JTrdzyRoPR9+2oSAFqrdXGyXxzOPbiQ52QVe+r9XDDLYrsQjUm0ChGbgcBl36r9Yvx14kKK74UMot/mOv8VJ4lRW/MHrhjZA1XAC1XGmGjcCHVctqM18nu3I27GwGh2ihMldREq0NtgbyibhItKIAcc95MNChIuMwIDAQAB",
   "permissions": [
@@ -11,6 +11,7 @@
     "storage",
     "downloads",
     "offscreen",
+    "nativeMessaging",
     "alarms",
     "scripting",
     "webRequest"

@@ -4,16 +4,23 @@
 
 Chrome で YouTube の動画や音声を MP4 または MP3 で保存します。ダウンロードと変換はブラウザ内で行われます。
 
-## インストール
+## Windows にインストール
 
-1. **Spool.zip** をダウンロードし、今後も使うフォルダーに展開します。[最新リリース](https://github.com/atoriea/Spool/releases/latest)
-2. **Chrome 148 以降**で `chrome://extensions` を開き、**デベロッパー モード**をオンにします。
-3. **パッケージ化されていない拡張機能を読み込む**を選び、`manifest.json` が入っているフォルダーを指定します。
-4. Chrome の**拡張機能**メニューから **Spool** を開きます。ツールバーに固定することもできます。
+1. **Spool-Setup.exe** を実行します。自動アップデートを希望する場合はチェックを入れ、**セットアップ**を押します。ファイルは `ドキュメント\Spool\Extension` に保存されます。[最新リリース](https://github.com/atoriea/Spool/releases/latest)
+2. **Chrome 148 以降**で開いた拡張機能ページで**デベロッパー モード**を有効にし、**パッケージ化されていない拡張機能を読み込む**を選びます。
+3. コピーされたパスをフォルダー選択画面に貼り付けます。Chrome の**拡張機能**メニューから **Spool** を開けます。
+
+Chrome での登録は初回のみ必要です。セットアップ画面からパスを再コピーしたり、拡張機能ページを開き直したりできます。
+
+### ZIP からインストール
+
+最新リリースの **Spool.zip** を展開します。`chrome://extensions` で**デベロッパー モード**を有効にし、**パッケージ化されていない拡張機能を読み込む**から `manifest.json` があるフォルダーを選びます。
 
 ## アップデート
 
-サイドパネルにアップデートのリンクが表示されたら、GitHub から新しい **Spool.zip** をダウンロードします。ZIP を既存のフォルダーに展開し、`chrome://extensions` で Spool の再読み込みボタンを押します。
+Windows のセットアップで自動アップデートを有効にすると、Chrome の起動中に約 6 時間ごとに更新を確認します。GitHub の ZIP のチェックサムを検証し、Spool で進行中のダウンロードが終わってから適用します。権限が変わるバージョンは手動で更新します。
+
+自動アップデートを停止するには `%LOCALAPPDATA%\Spool\Spool Setup.exe` を開き、チェックを外して**セットアップ**を押します。ZIP でインストールした場合は、Spool のリンクから新しい ZIP を入手して同じフォルダーに展開し、`chrome://extensions` で Spool を再読み込みします。
 
 ## 動画や音声を保存
 
@@ -28,5 +35,7 @@ Spool は Chrome の表示言語に応じて英語、韓国語、日本語で表
 ## 開発
 
 `npm ci` と `npm run build` を実行し、Chrome で `extension` フォルダーを読み込みます。ダウンロードエンジンのテストには `npm test` を使います。
+
+Windows のセットアップをビルドするには、`extension` の中身を `Spool.zip` にまとめて `./scripts/build-windows-setup.ps1` を実行します。
 
 [サードパーティーのライセンスと通知](extension/vendor/NOTICE.md)

@@ -4,6 +4,7 @@ import { tabSource } from "./source.js";
 import { requestMediaPart } from "./tab-media.js";
 import { hasMediaDocument, prepareMediaDocument } from "./media-connection.js";
 import { downloadOptions, normalizeDownloadLocation } from "./download-options.js";
+import { watchManagedUpdates } from "./managed-updates.js";
 import {
   mediaRequestKey,
   observedMedia,
@@ -368,3 +369,4 @@ chrome.runtime.onMessage.addListener((m, sender, reply) => {
 });
 
 chrome.sidePanel?.setPanelBehavior({ openPanelOnActionClick: true }).catch(console.error);
+watchManagedUpdates(run, () => Boolean(active()));
