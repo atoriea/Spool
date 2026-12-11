@@ -1,4 +1,4 @@
-import { t } from "./i18n.js";
+import { t, useCatalog } from "./i18n.js";
 import {
   Input,
   Output,
@@ -199,7 +199,7 @@ async function saveBlob(job, blob) {
   if (reply?.error) throw new Error(reply.error);
 }
 
-async function direct(job, controller, source) {
+async function direct(job, controller, source, language) {
   let stage = "prepare",
     percent = null,
     last = 0;
@@ -208,6 +208,12 @@ async function direct(job, controller, source) {
     host("progress", job.id, { stage, percent, ...fields }).catch(() => {});
   const heartbeat = setInterval(() => progress(), 12000);
   try {
+    // Offscreen documents expose chrome.runtime but may lack chrome.i18n.
+    if (!chrome.i18n) {
+      const catalog = ["ko", "ja"].includes(language) ? language : "en";
+      const response = await fetch(chrome.runtime.getURL(`_locales/${catalog}/messages.json`));
+      useCatalog(await response.json());
+    }
     await clean();
     const plan = await prepareDownload(job, source, signal);
     stage = "transfer";
@@ -272,7 +278,7 @@ async function handle(m, sender) {
   if (m.cmd === "start") {
     if (transferController) throw new Error(t("alreadyRunning"));
     transferController = new AbortController();
-    direct(m.job, transferController, m.source).catch(() => {});
+    direct(m.job, transferController, m.source, m.locale?.split("-")[0]).catch(() => {});
     return { accepted: true };
   }
   if (m.cmd === "release") {

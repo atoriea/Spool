@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import "./chrome-i18n.mjs";
 import { sabrSource, tabSource } from "../extension/source.js";
 import { prepareDownload } from "../extension/engine.js";
 

@@ -43,6 +43,9 @@
   "connecting": {
     "message": "연결 중"
   },
+  "reconnect": {
+    "message": "다시 연결"
+  },
   "hostConnectionFailed": {
     "message": "Spool 서비스에 연결할 수 없어요. 확장 프로그램을 새로고침한 뒤 다시 시도해 주세요."
   },

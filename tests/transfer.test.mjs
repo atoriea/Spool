@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import "./chrome-i18n.mjs";
 import { downloadTracks } from "../extension/transfer.js";
 
 test("downloads a small known file by verified byte range", async (t) => {

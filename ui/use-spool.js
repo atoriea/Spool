@@ -2,6 +2,7 @@ import { t } from "../extension/i18n.js";
 import { useEffect, useRef, useState } from "react";
 import { qualities, videoId } from "../extension/video.js";
 import { defaultDownloadLocation, normalizeDownloadLocation } from "../extension/download-options.js";
+import { connectHost } from "./host-connection.js";
 
 const defaults = { format: "mp4", mp4: "1080", mp3: "192" };
 
@@ -23,7 +24,8 @@ export function useSpool() {
   const [preferences, setPreferences] = useState(defaults);
   const [downloadLocation, setDownloadLocation] = useState(defaultDownloadLocation);
   const [ready, setReady] = useState(false);
-  const [connected, setConnected] = useState(false);
+  const [connection, setConnection] = useState("connecting");
+  const [connectionAttempt, setConnectionAttempt] = useState(0);
   const [selected, setSelected] = useState(null);
   const [jobs, setJobs] = useState([]);
   const [notice, setNotice] = useState(null);
@@ -32,6 +34,7 @@ export function useSpool() {
   const sourceTouched = useRef(false);
   const noticeScope = useRef({ view: "download" });
   const active = jobs.find(job => job.status === "active");
+  const connected = connection === "connected";
 
   function changeNoticeScope(view = noticeScope.current.view) {
     noticeScope.current = { view };
@@ -88,12 +91,18 @@ export function useSpool() {
       return readActiveTab();
     }).catch(() => {});
 
-    let following, followingScope, port, reconnect;
-    function connect() {
-      port = chrome.runtime.connect({ name: "spool-popup" });
-      port.onMessage.addListener(({ jobs: list }) => {
-        if (disposed || !Array.isArray(list)) return;
-        setConnected(true);
+    return () => {
+      disposed = true;
+      chrome.tabs.onActivated.removeListener(activated);
+      chrome.tabs.onUpdated.removeListener(updated);
+    };
+  }, []);
+
+  useEffect(() => {
+    let following, followingScope;
+    return connectHost({
+      onStatus: setConnection,
+      onJobs(list) {
         setJobs(list);
         const finished = following && list.find(job => job.id === following && job.status !== "active");
         if (finished && followingScope === noticeScope.current && followingScope.view === "download") {
@@ -106,22 +115,9 @@ export function useSpool() {
         const next = list.find(job => job.status === "active")?.id;
         if (next !== following) followingScope = noticeScope.current;
         following = next;
-      });
-      port.onDisconnect.addListener(() => {
-        if (disposed) return;
-        setConnected(false);
-        reconnect = setTimeout(connect, 500);
-      });
-    }
-    connect();
-    return () => {
-      disposed = true;
-      chrome.tabs.onActivated.removeListener(activated);
-      chrome.tabs.onUpdated.removeListener(updated);
-      clearTimeout(reconnect);
-      port.disconnect();
-    };
-  }, []);
+      },
+    });
+  }, [connectionAttempt]);
 
   const selectedId = selected?.videoId;
   useEffect(() => {
@@ -201,6 +197,11 @@ export function useSpool() {
   return {
     preferences, remember, downloadLocation, rememberLocation, ready, connected, selected, choose, sourceTouched, jobs, active,
     start, retry, pending, notice, changeNoticeScope, dismiss: () => setNotice(null),
+    connection,
+    reconnect() {
+      setConnection("connecting");
+      setConnectionAttempt(previous => previous + 1);
+    },
     cancel: () => active && action(() => command("cancel", { id: active.id }), t("cancelFailed")),
     folder: () => action(() => command("folder"), t("folderFailed")),
   };

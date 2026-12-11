@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import "./chrome-i18n.mjs";
 import { poTokenFromSabrBody } from "../extension/po-token.js";
 import { sabrSource } from "../extension/source.js";
 import { SabrStream } from "../extension/vendor/googlevideo.mjs";

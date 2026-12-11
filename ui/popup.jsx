@@ -303,7 +303,11 @@ function Popup() {
       </main>
       {!settingsOpen && spool.notice && <div className="toast"><Notice notice={spool.notice} onDismiss={spool.dismiss} /></div>}
       <footer>
-        {!history && !active && <button id="primary" className="primary" ref={primary} disabled={busy}
+        {spool.connection === "failed" ? (
+          <button className="primary" onClick={spool.reconnect} title={t("hostConnectionFailed")}>
+            <ChangingLabel>{t("reconnect")}</ChangingLabel>
+          </button>
+        ) : !history && !active && <button id="primary" className="primary" ref={primary} disabled={busy}
           onClick={() => spool.start(entering ? applyLink() : selected)}>
           <Icon name="down" /><ChangingLabel>{spool.pending ? t("pending") : t(spool.connected ? "download" : "connecting")}</ChangingLabel>
         </button>}

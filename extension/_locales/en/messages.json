@@ -43,6 +43,9 @@
   "connecting": {
     "message": "Connecting"
   },
+  "reconnect": {
+    "message": "Reconnect"
+  },
   "hostConnectionFailed": {
     "message": "Couldn’t connect to Spool. Reload the extension and try again."
   },

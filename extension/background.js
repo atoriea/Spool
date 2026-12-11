@@ -1,4 +1,4 @@
-import { t } from "./i18n.js";
+import { locale, t } from "./i18n.js";
 import { qualities, videoId } from "./video.js";
 import { tabSource } from "./source.js";
 import { requestMediaPart } from "./tab-media.js";
@@ -15,8 +15,9 @@ const popup = chrome.runtime.getURL("popup.html");
 const clients = new Set();
 let jobs = [];
 let authorizedMedia;
-let serial = chrome.storage.local.get("jobs").then((data) => {
-  jobs = (data.jobs || []).map((job) =>
+const loadedJobs = chrome.storage.local.get("jobs").then((data) => {
+  const stored = Array.isArray(data.jobs) ? data.jobs : [];
+  jobs = stored.filter((job) => job && typeof job.id === "string").map((job) =>
     job.needsSetup
       ? {
           ...job,
@@ -26,6 +27,7 @@ let serial = chrome.storage.local.get("jobs").then((data) => {
       : job,
   );
 });
+let serial = loadedJobs;
 const active = () => jobs.find((job) => job.status === "active");
 function run(operation) {
   const result = serial.then(operation);
@@ -95,8 +97,11 @@ chrome.runtime.onConnect.addListener((port) => {
   if (port.name !== "spool-popup" || port.sender.url !== popup) return;
   clients.add(port);
   port.onDisconnect.addListener(() => clients.delete(port));
-  run(() => {
+  // Send the snapshot as soon as history is loaded, even during download preparation.
+  loadedJobs.then(() => {
     if (clients.has(port)) port.postMessage({ jobs: publicJobs() });
+  }).catch(() => {
+    if (clients.delete(port)) port.disconnect();
   });
 });
 chrome.alarms.onAlarm.addListener((alarm) => {
@@ -223,6 +228,7 @@ async function start(request) {
       cmd: "start",
       job,
       source,
+      locale,
     }).catch(() => { throw new Error(t("engineConnectionFailed")); });
     if (!reply?.accepted)
       throw new Error(reply?.error || t("engineFailed"));
